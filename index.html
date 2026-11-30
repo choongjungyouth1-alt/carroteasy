@@ -488,9 +488,12 @@ function spawn(fast){
 function hide(i){const h=holes[i];if(!h.type)return;if(h.type!=='rab'&&st&&st.run){st.combo=0;$('combo').textContent='×0';setLv(st.lv-1)}h.el.classList.remove('up');h.type=null;setTimeout(()=>{if(!holes[i].type)holes[i].mask.innerHTML=''},160)}
 function fx(i,t,bad){const f=document.createElement('div');f.className='fx'+(bad?' bad':'');f.textContent=t;holes[i].el.appendChild(f);setTimeout(()=>f.remove(),620)}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+/* 숨은 이벤트: 11/30 13:10~13:12(한국 시간) 동안 토끼를 눌러도 점수·콤보 유지 */
+const EV_FROM=Date.UTC(2026,10,30,4,10),EV_TO=Date.UTC(2026,10,30,4,13);
+const evNoComboLoss=()=>{const t=Date.now();return t>=EV_FROM&&t<EV_TO};
 function tap(i){
   const h=holes[i];if(!st||!st.run||!h.type)return;clearTimeout(h.timer);
-  if(h.type==='rab'){st.score=Math.max(0,st.score-2);st.combo=0;st.rab++;setLv(st.lv-1);h.mask.querySelector('.it').innerHTML=RAB_W;h.el.classList.add('bonk');fx(i,'깼다! −2',true);buzz(60)}
+  if(h.type==='rab'){const ev=evNoComboLoss();if(!ev){st.score=Math.max(0,st.score-2);st.combo=0;setLv(st.lv-1)}st.rab++;h.mask.querySelector('.it').innerHTML=RAB_W;h.el.classList.add('bonk');fx(i,ev?'깼다!':'깼다! −2',true);buzz(60)}
   else{const add=h.type==='hat'?3:1;st.combo++;st.maxc=Math.max(st.maxc,st.combo);const bonus=st.combo%10===0?2:0;if(bonus)setLv(st.lv+1);st.score+=add+bonus;h.type==='hat'?st.hat++:st.car++;h.el.classList.add('hit');fx(i,(add===3?'+3':'쏙! +1')+(bonus?' 🔥+2':''));buzz(15)}
   $('score').textContent=st.score;$('combo').textContent='×'+st.combo;h.type=null;
   setTimeout(()=>{if(!holes[i].type){holes[i].el.className='hole';holes[i].mask.innerHTML=''}},260);
