@@ -493,11 +493,13 @@ const EV_FROM=Date.UTC(2026,10,30,4,10),EV_TO=Date.UTC(2026,10,30,4,13);
 const evNoComboLoss=()=>{const t=Date.now();return t>=EV_FROM&&t<EV_TO};
 /* 숨은 버닝: 11/30 13:16~13:22(한국 시간)에 시작한 판은 모자 쓴 당근이 +5, 콤보 안 끊김, 최대 89개 */
 const BURN_FROM=Date.UTC(2026,10,30,4,16),BURN_TO=Date.UTC(2026,10,30,4,23),BURN_MAX=89;
-const evBurn=()=>{const t=Date.now();return t>=BURN_FROM&&t<BURN_TO};
+/* 숨은 버닝 2: 11/30 13:25~13:27(한국 시간)에 시작한 판은 일반 당근 +5, 모자 쓴 당근이 +10, 콤보 안 끊김, 최대 89개 */
+const BURN2_FROM=Date.UTC(2026,10,30,4,25),BURN2_TO=Date.UTC(2026,10,30,4,28);
+const evBurn=()=>{const t=Date.now();return t>=BURN2_FROM&&t<BURN2_TO?2:t>=BURN_FROM&&t<BURN_TO?1:0};
 function tap(i){
   const h=holes[i];if(!st||!st.run||!h.type)return;clearTimeout(h.timer);
   if(h.type==='rab'){const ev=evNoComboLoss()||st.burn;if(!ev){st.score=Math.max(0,st.score-2);st.combo=0;setLv(st.lv-1)}st.rab++;h.mask.querySelector('.it').innerHTML=RAB_W;h.el.classList.add('bonk');fx(i,ev?'깼다!':'깼다! −2',true);buzz(60)}
-  else{const add=h.type==='hat'?(st.burn?5:3):1;st.combo++;st.maxc=Math.max(st.maxc,st.combo);const bonus=st.combo%10===0?2:0;if(bonus)setLv(st.lv+1);st.score+=add+bonus;if(st.burn)st.score=Math.min(BURN_MAX,st.score);h.type==='hat'?st.hat++:st.car++;h.el.classList.add('hit');fx(i,(add>1?'+'+add:'쏙! +1')+(bonus?' 🔥+2':''));buzz(15)}
+  else{const add=h.type==='hat'?(st.burn===2?10:st.burn?5:3):(st.burn===2?5:1);st.combo++;st.maxc=Math.max(st.maxc,st.combo);const bonus=st.combo%10===0?2:0;if(bonus)setLv(st.lv+1);st.score+=add+bonus;if(st.burn)st.score=Math.min(BURN_MAX,st.score);h.type==='hat'?st.hat++:st.car++;h.el.classList.add('hit');fx(i,(add>1?'+'+add:'쏙! +1')+(bonus?' 🔥+2':''));buzz(15)}
   $('score').textContent=st.score;$('combo').textContent='×'+st.combo;h.type=null;
   setTimeout(()=>{if(!holes[i].type){holes[i].el.className='hole';holes[i].mask.innerHTML=''}},260);
 }
