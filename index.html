@@ -385,7 +385,7 @@ function renderRank(){
     h+=`<div class="note"><b>모든 셀이 100°C를 향해요.</b><br>몇 명이 왔는지보다, 우리 셀이 얼마나 함께했는지가 온도를 올려요.</div>`;
     h+=phaseBanner();
     const g=D.game&&D.game.top&&D.game.top[0];
-    h+=`<button class="card teaser" id="teaser"><img src="${CARROTS[4]}" alt=""><div><div style="font-size:14px;font-weight:850">당근 뽑기 ${g?'1위 · '+esc(g.name)+' '+g.score+'개':'· 첫 기록에 도전!'}</div><div class="sub">30초 동안 당근을 뽑아 기록을 세워요</div></div><span class="go">도전 ›</span></button>`;
+    h+=`<button class="card teaser" id="teaser"><img src="${CARROTS[4]}" alt=""><div><div style="font-size:15px;font-weight:900">당근 뽑으러 가기!</div><div class="sub">이번 주 챔피언에 도전해 보세요</div></div><span class="go">도전 ›</span></button>`;
     h+='<div class="list">'+L.slice(3).map((c,i)=>{const n=R.now[c.name],mv=R.prev[c.name]-n;const pct=Math.max(0,Math.min(100,(c.temp-36.5)/63.5*100));
       return `<button class="li ${c.name===myCell?'mine':''}" data-cell="${esc(c.name)}"><div class="rk">${n}<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲'+mv:''}</span></div><img src="${avatar(c)}" alt="">
       <div class="bd"><div class="row sp"><b style="font-size:14px">${esc(c.name)}</b><b style="color:var(--org)">${c.temp.toFixed(1)}°C</b></div><div class="bar"><i style="width:${pct}%"></i></div><div style="text-align:right;font-size:10.5px;font-weight:700;color:var(--org)">${D.week}주차 +${c.delta}°C · ${c.dk}칸</div></div></button>`}).join('')+'</div>';
@@ -451,7 +451,7 @@ function renderLobby(){
     <button class="btn" id="start">${practice?'연습하기 (기록 안 남음)':'시작하기'}</button>
     <div class="sub" style="margin-top:8px">${me?`${esc(me.name)} · ${esc(me.cell)} 이름으로 기록돼요 <u id="chgme" style="cursor:pointer">변경</u>`:'게임이 끝나면 실명으로 랭킹에 등록해요'}</div></div>`;
   const GW=G.week||gameWeek(),T=G.top||[];
-  h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:16px">${GW}주차 챔피언 도전 중</h2><span class="sub">${GW_RANGE[GW-1]} · 월요일에 새로 시작</span></div>`+
+  let wkH=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:16px">${GW}주차 챔피언 도전 중</h2><span class="sub">${GW_RANGE[GW-1]} · 월요일에 새로 시작</span></div>`+
     (T.length?`<div class="champ1">${CHAMP}<div style="flex:1"><div class="sub">지금 1위</div><b style="font-size:17px">${esc(T[0].name)}</b> <span class="sub">${esc(T[0].cell)}</span></div><div class="pp-big" style="font-size:28px">${T[0].score}<small>개</small></div></div>`+
       T.slice(1).map((x,i)=>`<div class="r"><i>${1+T.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')
     :'<div class="r sub">이번 주 첫 기록의 주인공이 되어 보세요!</div>')+'</div>';
@@ -463,6 +463,7 @@ function renderLobby(){
   h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">역대 챔피언</h2><span class="sub">주마다 개인 · 셀 챔피언</span></div><div class="hist">`+
     CH.map(card).join('')+
     (GW<4?`<div class="wk lock"><div class="w">${GW+1}주차</div><img src="${FACE.basic}" alt=""><b>${GW_RANGE[GW].split('~')[0]} 시작</b><div class="c">&nbsp;</div><div class="s">-</div><div class="cc">${kv('참여왕','-')}${kv('실력왕','-')}</div></div>`:'')+`</div></div>`;
+  h+=wkH;
   const BEST=G.best||[];
   if(BEST.length)h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:15px">역대 최고 기록</h2><span class="sub">기간 전체</span></div>`+BEST.map((x,i)=>`<div class="r" style="font-size:13px"><i>${1+BEST.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')+'</div>';
   const CT=aState.cellTab||'skill',CL=CT==='skill'?(G.cells||[]):(G.cellsPlay||[]),val=c=>CT==='skill'?c.avg:c.plays;
