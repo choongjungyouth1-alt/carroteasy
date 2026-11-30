@@ -96,6 +96,7 @@ h2{font-size:19px;font-weight:850;margin:0}
 .wk b{display:block;font-size:14px;font-weight:900}.wk .c{font-size:10.5px;color:var(--sub);font-weight:700}.wk .s{font-size:11px;font-weight:800;color:var(--org)}
 .wk.lock img{filter:grayscale(1);opacity:.35}.wk.lock b{color:#B8A898}
 .wk .cc{margin-top:8px;border-top:1px solid #E9E1D6;padding-top:4px}.wk .cc div{margin-top:5px}.wk .cc em{font-style:normal;font-size:10.5px;font-weight:900;color:var(--org)}.wk .cc p{font-size:12px;font-weight:900;margin-top:1px}.wk .cc p span{font-size:10.5px;color:var(--sub);font-weight:700;margin-left:2px}
+.b3h,.b3{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr)) 64px;gap:6px;align-items:center}.b3h{margin-top:10px;font-size:11px;font-weight:800;color:var(--sub);text-align:center}.b3h span:first-child{text-align:left}.b3{padding:5px 0;border-top:1px solid var(--line)}.b3 b{font-size:13px}.b3 input{width:100%;box-sizing:border-box;border:0;background:#F4F1EC;border-radius:10px;padding:9px 4px;text-align:center;font:800 15px P,system-ui;color:var(--ink)}.b3 .av{text-align:center;line-height:1.15}.b3 .av b{display:block;font-size:16px;color:var(--org)}.b3 .av small{font-size:10px;color:var(--sub);font-weight:700}
 .ctabs{display:flex;background:#F4F1EC;border-radius:12px;padding:3px;margin:8px 0 4px}.ctabs button{flex:1;border:0;background:none;font:800 12px P,system-ui;color:var(--sub);padding:7px;border-radius:9px;cursor:pointer}.ctabs button.on{background:#fff;color:var(--ink)}
 .pp-ttl{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 2px}.pp-ttl h2{font-size:21px;font-weight:900}
 .pp-big{font-size:34px;font-weight:900;color:var(--org);line-height:1.05}.pp-big small{font-size:14px;color:var(--ink);font-weight:800;margin-left:2px}
@@ -785,7 +786,8 @@ function admKan(){
 /* 칸 규칙: 미션별 받는 칸 = 최대 칸 × min(참여 인원/평소 인원, 1), 골방·금요는 버닝 주차 × 배수, 1칸 = 2°C */
 function calcTemps(R,bases){
   const out={},fw=R.fw||5;
-  A.cells.map(c=>c.name).forEach(n=>{let cum=0;out[n]={};for(let w=1;w<=5;w++){const a=aggOf(w,n);const b=bases[n]||1;const burn=w===R.bw?R.bm:1;
+  const FZ=A.frozen||{},PW=Math.max(1,A.rules.week),cur=Object.fromEntries(A.cells.map(c=>[c.name,c.base]));
+  A.cells.map(c=>c.name).forEach(n=>{let cum=0;out[n]={};for(let w=1;w<=5;w++){const a=aggOf(w,n);const b=(FZ[w]&&FZ[w][n])||(w<=PW?cur[n]:bases[n])||1;const burn=w===R.bw?R.bm:1;
     const inc=(Math.min(a.g/b,1)*R.g+Math.min(a.f/b,1)*R.f)*burn+Math.min(a.s/b,1)*R.m;cum=w>=fw?32:Math.min(32,cum+inc);out[n][w]=cum>=32?100:Math.round((36.5+2*cum)*10)/10}});
   return out;
 }
@@ -793,20 +795,24 @@ function admRules(){
   const R0=A.rules,W=Math.max(1,R0.week);
   const R=aState.r||(aState.r={g:R0.g,f:R0.f,m:R0.m,bw:R0.bw,bm:R0.bm});
   const B=aState.b||(aState.b=Object.fromEntries(A.cells.map(c=>[c.name,c.base])));
+  const RC=aState.rc||(aState.rc=Object.fromEntries(A.cells.map(c=>[c.name,((A.recent||{})[c.name]||['','','']).slice()])));
+  const PV=Math.min(W+1,4),avg3=v=>v.every(x=>x!==''&&x!=null&&!isNaN(x))?Math.round((+v[0]+ +v[1]+ +v[2])/3*100)/100:null;
   const F=[['g','기도의 골방 최대 칸'],['f','금요성치회 최대 칸'],['m','셀모임 최대 칸'],['bw','버닝 주차'],['bm','버닝 배수 (기도의 골방·금요성치회만)']];
   const now=calcTemps(R0,Object.fromEntries(A.cells.map(c=>[c.name,c.base]))),nw=calcTemps(Object.assign({},R0,R),B);
-  const changed=JSON.stringify(R)!==JSON.stringify({g:R0.g,f:R0.f,m:R0.m,bw:R0.bw,bm:R0.bm})||A.cells.some(c=>+B[c.name]!==c.base);
+  const rchg=JSON.stringify(R)!==JSON.stringify({g:R0.g,f:R0.f,m:R0.m,bw:R0.bw,bm:R0.bm}),changed=rchg||A.cells.some(c=>+B[c.name]!==c.base);
   $('abody').innerHTML=`<div class="card"><h3>온도 규칙</h3><div class="sub" style="line-height:1.6">미션마다 받는 칸 = 최대 칸 × (참여 인원 ÷ 평소 인원, 최대 100%). 1칸 = 2°C. 버닝 주차엔 기도의 골방·금요성치회만 × 버닝 배수. 5주차 고백데이엔 모든 셀이 32칸(100°C)이 돼요.</div>
    <div class="fld">${F.map(([k,l])=>`<label>${l}<input type="number" step="1" inputmode="numeric" data-k="${k}" value="${R[k]}"></label>`).join('')}</div></div>
-   <div class="card mt"><h3>셀별 평소 인원 (보정 기준)</h3><div class="sub">참여율의 분모예요. 공개되지 않아요.</div><div class="fld">${A.cells.map(c=>`<label>${esc(c.name)}<input type="number" step="0.1" inputmode="decimal" data-b="${esc(c.name)}" value="${B[c.name]}"></label>`).join('')}</div></div>
-   <div class="card mt"><div class="row sp"><h3>미리보기 · ${W}주차 온도</h3><span class="sub">저장 전</span></div><table class="tbl"><thead><tr><th>셀</th><th>지금</th><th>바꾸면</th><th>차이(°C)</th></tr></thead><tbody>
-   ${A.cells.map(c=>{const a=snap(now[c.name][W]),b=snap(nw[c.name][W]),d=Math.round((b-a)*10)/10;return `<tr><td>${esc(c.name)}</td><td>${a}°</td><td><b>${b}°</b></td><td class="${d<0?'dn':d>0?'up':''}">${d>0?'+':''}${d}</td></tr>`}).join('')}</tbody></table>
-   ${W>=1&&changed?'<div class="warn">이미 공개된 주차의 온도도 다시 계산돼요. 온도가 내려가는 셀이 있으면 사이트에서 순위가 갑자기 바뀌어 보일 수 있어요.</div>':''}
+   <div class="card mt"><h3>셀별 기준 인원 · 최근 3주 셀모임 평균</h3><div class="sub" style="line-height:1.6">최근 3주 셀모임 참여 인원을 넣으면 평균을 계산해 기준 인원으로 써요. 공개되지 않아요.<br><b style="color:var(--ink)">이미 공개한 1~${W}주차 온도는 바뀌지 않아요.</b> 새 기준은 ${W+1}주차부터 적용돼요.</div>
+   <div class="b3h"><span>셀</span><span>인원 1</span><span>인원 2</span><span>인원 3</span><span>평균</span></div>
+   ${A.cells.map(c=>{const v=RC[c.name],a=avg3(v);return `<div class="b3"><b>${esc(c.name)}</b>${[0,1,2].map(k=>`<input type="number" min="0" step="1" inputmode="numeric" data-rc="${esc(c.name)}" data-k3="${k}" value="${v[k]}">`).join('')}<span class="av">${a!=null?`<b>${a}</b><small>지금 ${c.base}</small>`:`<b style="color:var(--sub)">${c.base}</b><small>그대로</small>`}</span></div>`}).join('')}</div>
+   <div class="card mt"><div class="row sp"><h3>미리보기 · ${PV}주차까지 온도</h3><span class="sub">저장 전 · 같은 참여라고 가정</span></div><table class="tbl"><thead><tr><th>셀</th><th>지금</th><th>바꾸면</th><th>차이(°C)</th></tr></thead><tbody>
+   ${A.cells.map(c=>{const a=snap(now[c.name][PV]),b=snap(nw[c.name][PV]),d=Math.round((b-a)*10)/10;return `<tr><td>${esc(c.name)}</td><td>${a}°</td><td><b>${b}°</b></td><td class="${d<0?'dn':d>0?'up':''}">${d>0?'+':''}${d}</td></tr>`}).join('')}</tbody></table>
+   ${rchg?'<div class="warn">최대 칸·버닝 규칙을 바꾸면 이미 공개된 주차의 온도도 다시 계산돼요.</div>':''}
    <button class="btn dark" id="rsave" ${changed?'':'disabled style="opacity:.4"'}>규칙 저장</button><button class="btn ghost" id="rreset">처음 값으로</button></div>`;
   $('abody').querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{R[i.dataset.k]=+i.value;admRules()});
-  $('abody').querySelectorAll('[data-b]').forEach(i=>i.onchange=()=>{B[i.dataset.b]=+i.value;admRules()});
-  $('rreset').onclick=()=>{aState.r=null;aState.b=null;admRules()};
-  $('rsave').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 저장';return}saveDo(b,'admin_save_rules',{rules:R,bases:B},'규칙을 저장했어요').then(()=>{aState.r=null;aState.b=null})};
+  $('abody').querySelectorAll('[data-rc]').forEach(i=>i.onchange=()=>{const n=i.dataset.rc,v=RC[n];v[+i.dataset.k3]=i.value===''?'':+i.value;const a=avg3(v);B[n]=a!=null&&a>0?a:A.cells.find(c=>c.name===n).base;const y=$('abody').scrollTop;admRules();$('abody').scrollTop=y});
+  $('rreset').onclick=()=>{aState.r=null;aState.b=null;aState.rc=null;admRules()};
+  $('rsave').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 저장';return}saveDo(b,'admin_save_rules',{rules:R,bases:B,recent:Object.fromEntries(Object.entries(RC).filter(([n,v])=>avg3(v)!=null))},'규칙을 저장했어요').then(()=>{aState.r=null;aState.b=null;aState.rc=null})};
 }
 function admRoster(){
   const L=byOrd(ac,A.roster.filter(r=>r.cell===ac));
