@@ -90,7 +90,13 @@ h2{font-size:19px;font-weight:850;margin:0}
 .medal{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .gbonus{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#FFF1E8;border-radius:14px;padding:9px 12px;margin-top:10px;font:800 13px P,system-ui;color:#9A4A1F;text-align:left;cursor:pointer}.gbonus img{width:30px;height:30px;object-fit:contain}
 .champ1{display:flex;align-items:center;gap:12px;background:#FFF6EF;border-radius:16px;padding:10px 12px;margin:8px 0 4px}.champ1 svg{width:58px;height:58px;flex:none}
-.hist{display:flex;gap:7px;margin-top:10px;overflow-x:auto;padding:2px 2px 4px}.hist>div{flex:0 0 104px;background:#F6F3EC;border-radius:14px;padding:8px 6px;text-align:center}.hist svg{width:36px;height:36px}.hist b{display:block;font-size:13px;font-weight:900}.hist small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}.hist .q{font-size:22px;line-height:36px;font-weight:900;color:var(--sub)}.hist .now{background:#FFF1E8;outline:2px dashed var(--org);outline-offset:-2px}.hist .lock{opacity:.6}
+.hist{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.wk{flex:1 0 96px;background:#F6F3EC;border-radius:16px;padding:10px 6px 9px;text-align:center}.wk.now{background:#FFF1E8}
+.wk .w{font-size:11px;font-weight:900;color:var(--sub)}.wk img,.wk svg{width:48px;height:48px;object-fit:contain;display:block;margin:4px auto 2px}.wk svg{width:62px;height:62px;margin:-3px auto -5px}
+.wk b{display:block;font-size:14px;font-weight:900}.wk .c{font-size:10.5px;color:var(--sub);font-weight:700}.wk .s{font-size:11px;font-weight:800;color:var(--org)}
+.wk.lock img{filter:grayscale(1);opacity:.35}.wk.lock b{color:#B8A898}
+.wk .cc{margin-top:8px;border-top:1px solid #E9E1D6;padding-top:4px}.wk .cc div{margin-top:5px}.wk .cc em{font-style:normal;font-size:10.5px;font-weight:900;color:var(--org)}.wk .cc p{font-size:12px;font-weight:900;margin-top:1px}.wk .cc p span{font-size:10.5px;color:var(--sub);font-weight:700;margin-left:2px}
+.ctabs{display:flex;background:#F4F1EC;border-radius:12px;padding:3px;margin:8px 0 4px}.ctabs button{flex:1;border:0;background:none;font:800 12px P,system-ui;color:var(--sub);padding:7px;border-radius:9px;cursor:pointer}.ctabs button.on{background:#fff;color:var(--ink)}
 .pp-ttl{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 2px}.pp-ttl h2{font-size:21px;font-weight:900}
 .pp-big{font-size:34px;font-weight:900;color:var(--org);line-height:1.05}.pp-big small{font-size:14px;color:var(--ink);font-weight:800;margin-left:2px}
 .pp-feed{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.4}.pp-feed img{width:32px;height:32px;object-fit:contain;flex:none}.pp-feed q{display:block;color:var(--org);font-weight:800;quotes:none;word-break:break-all}
@@ -321,7 +327,7 @@ function demoGame(){
   const top = Object.entries(h).map(([k,v])=>({name:k.split('|')[0],cell:k.split('|')[1],score:v})).sort((a,b)=>b.score-a.score);
   const by = {}; top.forEach(x=>(by[x.cell]=by[x.cell]||[]).push(x.score));
   const cells = Object.keys(by).map(c=>{const t=by[c].slice(0,3);return{cell:c,avg:Math.round(t.reduce((a,b)=>a+b,0)/t.length*10)/10,n:by[c].length}}).sort((a,b)=>b.avg-a.avg);
-  return {week:gameWeek(),top:top.slice(0,10),cells,players:top.length,best:[{name:'박서준',cell:'하람셀',score:52},{name:'이찬희',cell:'준현셀',score:49},{name:'최유진',cell:'세윤셀',score:47}],champs:gameWeek()>1?[{w:1,name:'박서준',cell:'하람셀',score:52}]:[]};
+  return {week:gameWeek(),top:top.slice(0,10),cells,players:top.length,best:[{name:'박서준',cell:'하람셀',score:52},{name:'이찬희',cell:'준현셀',score:49},{name:'최유진',cell:'세윤셀',score:47}],champs:[{w:1,now:gameWeek()===1,name:'박서준',cell:'하람셀',score:52,part:{cell:'하람셀',plays:38},skill:{cell:'준현셀',avg:47.3}}].concat(gameWeek()>1?[{w:2,now:true,name:top[0].name,cell:top[0].cell,score:top[0].score,part:{cell:'세윤셀',plays:21},skill:{cell:cells[0].cell,avg:cells[0].avg}}]:[]),cellsPlay:[{cell:'하람셀',plays:59},{cell:'세윤셀',plays:44},{cell:'준현셀',plays:31}]};
 }
 const DEMO_ROSTER = [['이승찬','승찬셀'],['이세윤','세윤셀'],['김하람','하람셀'],['김하은','세윤셀'],['박서준','하람셀'],['최유진','세윤셀'],['정민재','승현셀'],['한서연','진셀'],['오지훈','하람셀'],['윤다인','세윤셀'],['송현우','민철셀'],['임지아','지우셀'],['강도윤','은비셀'],['조하린','인영셀'],['신우진','현빈셀'],['배수아','새가족셀']];
 function demoApi(a,p){
@@ -449,20 +455,26 @@ function renderLobby(){
       T.slice(1).map((x,i)=>`<div class="r"><i>${1+T.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')
     :'<div class="r sub">이번 주 첫 기록의 주인공이 되어 보세요!</div>')+'</div>';
   const CH=G.champs||[];
-  h+=`<div class="card mt"><h2 style="font-size:16px">역대 챔피언</h2><div class="hist">`+
-    CH.map(c=>c.name?`<div>${CHAMP}<b>${esc(c.name)}</b><small>${c.w}주차 · ${esc(c.cell)}</small><small style="color:var(--org)">${c.score}개</small></div>`:`<div><div class="q">-</div><b>${c.w}주차</b><small>기록 없음</small></div>`).join('')+
-    `<div class="now"><div class="q">?</div><b>${GW}주차</b><small>진행 중</small><small style="color:var(--org)">${GW_RANGE[GW-1].split('~').pop()} 마감</small></div>`+
-    (GW<3?`<div class="lock"><div class="q">🤫</div><b>3주차</b><small>게임이 바뀌어요!</small><small>12/7 공개</small></div>`:'')+`</div></div>`;
+  const kv=(lbl,v)=>`<div><em>${lbl}</em><p>${v}</p></div>`;
+  const card=c=>`<div class="wk ${c.now?'now':''}"><div class="w">${c.w}주차${c.now?' · 진행 중':''}</div>${c.name?(c.now?`<img src="${FACE.wow}" alt="">`:CHAMP):`<img src="${FACE.basic}" alt="" style="opacity:.45">`}
+    <b>${c.name?esc(c.name):'기록 없음'}</b><div class="c">${c.name?esc(c.cell):'&nbsp;'}</div><div class="s">${c.name?(c.now?'지금 ':'')+c.score+'개':'-'}</div>
+    <div class="cc">${kv('참여왕',c.part?`${esc(c.part.cell)}<span>${c.part.plays}판</span>`:'-')}${kv('실력왕',c.skill?`${esc(c.skill.cell)}<span>${c.skill.avg}</span>`:'-')}</div></div>`;
+  h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">역대 챔피언</h2><span class="sub">주마다 개인 · 셀 챔피언</span></div><div class="hist">`+
+    CH.map(card).join('')+
+    (GW<4?`<div class="wk lock"><div class="w">${GW+1}주차</div><img src="${FACE.basic}" alt=""><b>${GW_RANGE[GW].split('~')[0]} 시작</b><div class="c">&nbsp;</div><div class="s">-</div><div class="cc">${kv('참여왕','-')}${kv('실력왕','-')}</div></div>`:'')+`</div></div>`;
   const BEST=G.best||[];
   if(BEST.length)h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:15px">역대 최고 기록</h2><span class="sub">기간 전체</span></div>`+BEST.map((x,i)=>`<div class="r" style="font-size:13px"><i>${1+BEST.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')+'</div>';
-  if(G.cells.length){const mx=Math.max(...G.cells.map(c=>c.avg));
-    h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">셀 대항전</h2><span class="sub">이번 주 셀원 최고 기록 상위 3명 평균</span></div>`+
-    G.cells.map((c,i)=>`<div class="rrow"><div style="width:18px;font-size:12px;font-weight:800;color:var(--sub)">${i+1}</div><div class="n">${esc(c.cell)}</div><div class="bar" style="flex:1;height:9px;margin:0"><i style="width:${c.avg/mx*100}%;background:${i===0?'var(--org)':'var(--org2)'}"></i></div><div class="v">${c.avg}</div></div>`).join('')+
+  const CT=aState.cellTab||'skill',CL=CT==='skill'?(G.cells||[]):(G.cellsPlay||[]),val=c=>CT==='skill'?c.avg:c.plays;
+  if(CL.length){const mx=Math.max(...CL.map(val));
+    h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">셀 대항전</h2><span class="sub">기간 전체</span></div>
+    <div class="ctabs"><button data-t="skill" class="${CT==='skill'?'on':''}">실력 · 상위 3명 평균</button><button data-t="play" class="${CT==='play'?'on':''}">참여 · 플레이 수</button></div>`+
+    CL.map((c,i)=>`<div class="rrow"><div style="width:18px;font-size:12px;font-weight:800;color:var(--sub)">${1+CL.filter(x=>val(x)>val(c)).length}</div><div class="n">${esc(c.cell)}</div><div class="bar" style="flex:1;height:9px;margin:0"><i style="width:${val(c)/mx*100}%;background:${i===0?'var(--org)':'var(--org2)'}"></i></div><div class="v">${val(c)}${CT==='play'?'판':''}</div></div>`).join('')+
     `<div class="sub" style="margin-top:6px">게임 기록은 온도·시상과 별개예요. 재미로만!</div></div>`}
   h+=`<div class="card mt sub" style="line-height:1.7;background:var(--hill)">당근 +1 · 모자 쓴 당근이 +3 · ${gameWeek()>=2?'황금 당근 +5 · ':''}토끼를 깨우면 −2, 콤보 초기화<br>놓친 당근도 콤보가 끊겨요. 콤보 10마다 보너스 +2!<br>마지막 10초는 당근이 더 빨리 나와요. 하루 3판까지 랭킹에 올라가요. (기도 당근을 보낸 날은 4판)</div>`;
   el.innerHTML=h;
   $('start').onclick=()=>begin(practice);
   const gp=$('gpray');if(gp)gp.onclick=()=>openPray();
+  el.querySelectorAll('.ctabs button').forEach(b=>b.onclick=()=>{aState.cellTab=b.dataset.t;const y=el.scrollTop;renderLobby();el.scrollTop=y});
   const cm=$('chgme');if(cm)cm.onclick=()=>{me=null;store.set('dg_me',null);renderLobby()};
 }
 
