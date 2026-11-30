@@ -444,7 +444,7 @@ function renderLobby(){
     <button class="btn" id="start">${practice?'연습하기 (기록 안 남음)':'시작하기'}</button>
     <div class="sub" style="margin-top:8px">${me?`${esc(me.name)} · ${esc(me.cell)} 이름으로 기록돼요 <u id="chgme" style="cursor:pointer">변경</u>`:'게임이 끝나면 실명으로 랭킹에 등록해요'}</div></div>`;
   const GW=G.week||gameWeek(),T=G.top||[];
-  h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:16px">${GW}주차 챔피언 도전 중</h2><span class="sub">${GW_RANGE[GW-1]} · 일요일에 새로 시작</span></div>`+
+  h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:16px">${GW}주차 챔피언 도전 중</h2><span class="sub">${GW_RANGE[GW-1]} · 월요일에 새로 시작</span></div>`+
     (T.length?`<div class="champ1">${CHAMP}<div style="flex:1"><div class="sub">지금 1위</div><b style="font-size:17px">${esc(T[0].name)}</b> <span class="sub">${esc(T[0].cell)}</span></div><div class="pp-big" style="font-size:28px">${T[0].score}<small>개</small></div></div>`+
       T.slice(1).map((x,i)=>`<div class="r"><i>${1+T.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')
     :'<div class="r sub">이번 주 첫 기록의 주인공이 되어 보세요!</div>')+'</div>';
@@ -452,7 +452,7 @@ function renderLobby(){
   h+=`<div class="card mt"><h2 style="font-size:16px">역대 챔피언</h2><div class="hist">`+
     CH.map(c=>c.name?`<div>${CHAMP}<b>${esc(c.name)}</b><small>${c.w}주차 · ${esc(c.cell)}</small><small style="color:var(--org)">${c.score}개</small></div>`:`<div><div class="q">-</div><b>${c.w}주차</b><small>기록 없음</small></div>`).join('')+
     `<div class="now"><div class="q">?</div><b>${GW}주차</b><small>진행 중</small><small style="color:var(--org)">${GW_RANGE[GW-1].split('~').pop()} 마감</small></div>`+
-    (GW<3?`<div class="lock"><div class="q">🤫</div><b>3주차</b><small>게임이 바뀌어요!</small><small>12/6 공개</small></div>`:'')+`</div></div>`;
+    (GW<3?`<div class="lock"><div class="q">🤫</div><b>3주차</b><small>게임이 바뀌어요!</small><small>12/7 공개</small></div>`:'')+`</div></div>`;
   const BEST=G.best||[];
   if(BEST.length)h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:15px">역대 최고 기록</h2><span class="sub">기간 전체</span></div>`+BEST.map((x,i)=>`<div class="r" style="font-size:13px"><i>${1+BEST.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')+'</div>';
   if(G.cells.length){const mx=Math.max(...G.cells.map(c=>c.avg));
@@ -490,9 +490,9 @@ function loop(now){
 /* 숨은 하드 모드: 콤보 10·20·30마다 몰래 한 단계씩 어려워지고, 놓치거나 토끼를 깨우면 한 단계 내려가요.
    나오는 간격은 그대로 두고 '보이는 시간'만 줄이고 토끼 비율을 늘려서, 잘하는 사람일수록 최고점이 무한정 오르지 않게 해요. */
 const HARD=[{show:1,rab:.15},{show:.8,rab:.2},{show:.62,rab:.25},{show:.48,rab:.3}];
-/* 게임 주차(일~토). 2주차부터 기본 난이도 상승 + 황금 당근(+5) */
-const gameWeek=()=>{const t=todayStr();return Math.max(1,Math.min(5,Math.floor((new Date(t+'T00:00:00Z')-new Date('2026-11-22T00:00:00Z'))/864e5/7)+1))};
-const GW_RANGE=['11/22~11/28','11/29~12/5','12/6~12/12','12/13~12/19','12/20'];
+/* 게임 주차(월~일, 온도 주차와 별개). 2주차부터 기본 난이도 상승 + 황금 당근(+5) */
+const gameWeek=()=>{const t=todayStr();return Math.max(1,Math.min(4,Math.floor((new Date(t+'T00:00:00Z')-new Date('2026-11-23T00:00:00Z'))/864e5/7)+1))};
+const GW_RANGE=['~11/29','11/30~12/6','12/7~12/13','12/14~12/20'];
 const GOLD=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" ><ellipse cx="47" cy="30" rx="9" ry="16" transform="rotate(-32 47 30)" fill="#8DBA8A"/><ellipse cx="73" cy="30" rx="9" ry="16" transform="rotate(32 73 30)" fill="#7FAF7D"/><ellipse cx="60" cy="24" rx="9.5" ry="18" fill="#9CC59A"/><path d="M22 66 C22 30 98 30 98 66 C98 90 76 112 60 112 C44 112 22 90 22 66Z" fill="#F5C542"/><rect x="34" y="92" width="10" height="3.6" rx="1.8" fill="#DDA62B"/><rect x="74" y="98" width="9" height="3.6" rx="1.8" fill="#DDA62B"/><path d="M41.50 71.80 Q46.00 65.40 50.50 71.80" fill="none" stroke="#2A2730" stroke-width="3.20" stroke-linecap="round"/><path d="M69.50 71.80 Q74.00 65.40 78.50 71.80" fill="none" stroke="#2A2730" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="43.00" cy="77.00" rx="5.20" ry="3.20" fill="#F07F72"/><ellipse cx="77.00" cy="77.00" rx="5.20" ry="3.20" fill="#F07F72"/><path d="M55.20 75.50 A4.80 4.80 0 0 0 64.80 75.50Z" fill="#2A2730"/><ellipse cx="60.00" cy="78.80" rx="2.60" ry="1.50" fill="#F27C8A"/><path d="M100 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD95A"/><path d="M16 44 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FFD95A"/></svg>`;
 const GOLD_SRC='data:image/svg+xml;utf8,'+encodeURIComponent(GOLD);
 function setLv(n){st.lv=Math.max(0,Math.min(3,n));st.maxlv=Math.max(st.maxlv,st.lv)}
