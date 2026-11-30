@@ -459,7 +459,7 @@ function begin(practice){
    <div class="tbar"><i id="tb"></i></div><div class="sub" id="tl" style="text-align:right;font-weight:700;margin-top:4px">30초</div><div class="field" id="field"></div>${practice?'<div class="sub" style="text-align:center;margin-top:10px">연습 모드 · 오늘 기회를 다 써서 기록은 남지 않아요</div>':''}`;
   holes=[];const f=$('field');
   for(let i=0;i<9;i++){const h=document.createElement('div');h.className='hole';h.innerHTML='<div class="snow"></div><div class="pit"></div><div class="mask"></div>';f.appendChild(h);holes.push({el:h,mask:h.querySelector('.mask'),type:null,timer:0});h.addEventListener('pointerdown',e=>{e.preventDefault();tap(i)})}
-  st={score:0,combo:0,maxc:0,car:0,hat:0,rab:0,t0:0,run:false,practice,lv:0,maxlv:0,burn:evBurn()};
+  st={score:0,combo:0,maxc:0,car:0,hat:0,rab:0,t0:0,run:false,practice,lv:0,maxlv:0};
   $('pager').classList.add('lock');$('nav').classList.add('lock');
   const c=$('count');let n=3;c.textContent=n;c.classList.add('on');
   const iv=setInterval(()=>{n--;if(n>0)c.textContent=n;else{clearInterval(iv);c.classList.remove('on');st.run=true;st.t0=performance.now();spawnT=0;raf=requestAnimationFrame(loop)}},700);
@@ -485,21 +485,16 @@ function spawn(fast){
   h.el.className='hole';void h.el.offsetWidth;h.el.classList.add('up');
   h.timer=setTimeout(()=>hide(i),(h.type==='hat'?650:fast?720:950)*H.show*(0.9+Math.random()*0.2));
 }
-function hide(i){const h=holes[i];if(!h.type)return;if(h.type!=='rab'&&st&&st.run&&!st.burn){st.combo=0;$('combo').textContent='×0';setLv(st.lv-1)}h.el.classList.remove('up');h.type=null;setTimeout(()=>{if(!holes[i].type)holes[i].mask.innerHTML=''},160)}
+function hide(i){const h=holes[i];if(!h.type)return;if(h.type!=='rab'&&st&&st.run){st.combo=0;$('combo').textContent='×0';setLv(st.lv-1)}h.el.classList.remove('up');h.type=null;setTimeout(()=>{if(!holes[i].type)holes[i].mask.innerHTML=''},160)}
 function fx(i,t,bad){const f=document.createElement('div');f.className='fx'+(bad?' bad':'');f.textContent=t;holes[i].el.appendChild(f);setTimeout(()=>f.remove(),620)}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 /* 숨은 이벤트: 11/30 13:10~13:12(한국 시간) 동안 토끼를 눌러도 점수·콤보 유지 */
 const EV_FROM=Date.UTC(2026,10,30,4,10),EV_TO=Date.UTC(2026,10,30,4,13);
-const evNoComboLoss=()=>{const t=Date.now();return t>=EV_FROM&&t<EV_TO};
-/* 숨은 버닝: 11/30 13:16~13:22(한국 시간)에 시작한 판은 모자 쓴 당근이 +5, 콤보 안 끊김, 최대 89개 */
-const BURN_FROM=Date.UTC(2026,10,30,4,16),BURN_TO=Date.UTC(2026,10,30,4,23),BURN_MAX=89;
-/* 숨은 버닝 2: 11/30 13:25~13:35(한국 시간)에 시작한 판은 일반 당근 +5, 모자 쓴 당근이 +10, 콤보 안 끊김, 최대 89개 */
-const BURN2_FROM=Date.UTC(2026,10,30,4,25),BURN2_TO=Date.UTC(2026,10,30,4,36);
-const evBurn=()=>{const t=Date.now();return t>=BURN2_FROM&&t<BURN2_TO?2:t>=BURN_FROM&&t<BURN_TO?1:0};
+const evNoComboLoss=()=>false;
 function tap(i){
   const h=holes[i];if(!st||!st.run||!h.type)return;clearTimeout(h.timer);
-  if(h.type==='rab'){const ev=evNoComboLoss()||st.burn;if(!ev){st.score=Math.max(0,st.score-2);st.combo=0;setLv(st.lv-1)}st.rab++;h.mask.querySelector('.it').innerHTML=RAB_W;h.el.classList.add('bonk');fx(i,ev?'깼다!':'깼다! −2',true);buzz(60)}
-  else{const add=h.type==='hat'?(st.burn===2?10:st.burn?5:3):(st.burn===2?5:1);st.combo++;st.maxc=Math.max(st.maxc,st.combo);const bonus=st.combo%10===0?2:0;if(bonus)setLv(st.lv+1);st.score+=add+bonus;if(st.burn)st.score=Math.min(BURN_MAX,st.score);h.type==='hat'?st.hat++:st.car++;h.el.classList.add('hit');fx(i,(add>1?'+'+add:'쏙! +1')+(bonus?' 🔥+2':''));buzz(15)}
+  if(h.type==='rab'){const ev=evNoComboLoss();if(!ev){st.score=Math.max(0,st.score-2);st.combo=0;setLv(st.lv-1)}st.rab++;h.mask.querySelector('.it').innerHTML=RAB_W;h.el.classList.add('bonk');fx(i,ev?'깼다!':'깼다! −2',true);buzz(60)}
+  else{const add=h.type==='hat'?3:1;st.combo++;st.maxc=Math.max(st.maxc,st.combo);const bonus=st.combo%10===0?2:0;if(bonus)setLv(st.lv+1);st.score+=add+bonus;h.type==='hat'?st.hat++:st.car++;h.el.classList.add('hit');fx(i,(add===3?'+3':'쏙! +1')+(bonus?' 🔥+2':''));buzz(15)}
   $('score').textContent=st.score;$('combo').textContent='×'+st.combo;h.type=null;
   setTimeout(()=>{if(!holes[i].type){holes[i].el.className='hole';holes[i].mask.innerHTML=''}},260);
 }
