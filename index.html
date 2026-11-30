@@ -88,6 +88,9 @@ h2{font-size:19px;font-weight:850;margin:0}
 .rrow .n{width:52px;font-size:13px;font-weight:700}
 .rrow .v{width:36px;text-align:right;font-size:12px;font-weight:800}
 .medal{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gbonus{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#FFF1E8;border-radius:14px;padding:9px 12px;margin-top:10px;font:800 13px P,system-ui;color:#9A4A1F;text-align:left;cursor:pointer}.gbonus img{width:30px;height:30px;object-fit:contain}
+.champ1{display:flex;align-items:center;gap:12px;background:#FFF6EF;border-radius:16px;padding:10px 12px;margin:8px 0 4px}.champ1 svg{width:58px;height:58px;flex:none}
+.hist{display:flex;gap:7px;margin-top:10px;overflow-x:auto;padding:2px 2px 4px}.hist>div{flex:0 0 104px;background:#F6F3EC;border-radius:14px;padding:8px 6px;text-align:center}.hist svg{width:36px;height:36px}.hist b{display:block;font-size:13px;font-weight:900}.hist small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}.hist .q{font-size:22px;line-height:36px;font-weight:900;color:var(--sub)}.hist .now{background:#FFF1E8;outline:2px dashed var(--org);outline-offset:-2px}.hist .lock{opacity:.6}
 .pp-ttl{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 2px}.pp-ttl h2{font-size:21px;font-weight:900}
 .pp-big{font-size:34px;font-weight:900;color:var(--org);line-height:1.05}.pp-big small{font-size:14px;color:var(--ink);font-weight:800;margin-left:2px}
 .pp-feed{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.4}.pp-feed img{width:32px;height:32px;object-fit:contain;flex:none}.pp-feed q{display:block;color:var(--org);font-weight:800;quotes:none;word-break:break-all}
@@ -318,7 +321,7 @@ function demoGame(){
   const top = Object.entries(h).map(([k,v])=>({name:k.split('|')[0],cell:k.split('|')[1],score:v})).sort((a,b)=>b.score-a.score);
   const by = {}; top.forEach(x=>(by[x.cell]=by[x.cell]||[]).push(x.score));
   const cells = Object.keys(by).map(c=>{const t=by[c].slice(0,3);return{cell:c,avg:Math.round(t.reduce((a,b)=>a+b,0)/t.length*10)/10,n:by[c].length}}).sort((a,b)=>b.avg-a.avg);
-  return {top:top.slice(0,10),cells,players:top.length};
+  return {week:gameWeek(),top:top.slice(0,10),cells,players:top.length,best:[{name:'박서준',cell:'하람셀',score:52},{name:'이찬희',cell:'준현셀',score:49},{name:'최유진',cell:'세윤셀',score:47}],champs:gameWeek()>1?[{w:1,name:'박서준',cell:'하람셀',score:52}]:[]};
 }
 const DEMO_ROSTER = [['이승찬','승찬셀'],['이세윤','세윤셀'],['김하람','하람셀'],['김하은','세윤셀'],['박서준','하람셀'],['최유진','세윤셀'],['정민재','승현셀'],['한서연','진셀'],['오지훈','하람셀'],['윤다인','세윤셀'],['송현우','민철셀'],['임지아','지우셀'],['강도윤','은비셀'],['조하린','인영셀'],['신우진','현빈셀'],['배수아','새가족셀']];
 function demoApi(a,p){
@@ -326,13 +329,13 @@ function demoApi(a,p){
   if(a==='search'){const q=(p.q||'').replace(/\s/g,'');return Promise.resolve(q.length<2?[]:DEMO_ROSTER.filter(r=>r[0].includes(q)).slice(0,10))}
   if(a==='me'){let h=0;for(const ch of p.name)h=(h*31+ch.charCodeAt(0))%9973;const rnd=()=>(h=(h*9301+49297)%233280)/233280;const weeks={};for(let w=1;w<=3;w++)weeks[w]=[rnd()<.75,rnd()<.6,rnd()<.85];
     const dates=demoPrayList().filter(x=>x.by===p.name+'|'+p.cell).map(x=>x.d);['2026-11-22','2026-11-23','2026-11-25'].forEach(d=>dates.push(d));return Promise.resolve({ok:true,lw:3,weeks,pray:{dates,today:dates.includes(todayStr())}})}
-  if(a==='my'){const k=p.name+'|'+p.cell,h=store.get('dg_demo_hall',DEMO_HALL),t=store.get('dg_demo_today',{});const d=new Date().toDateString();const n=(t.d===d&&t[k])||0;return Promise.resolve({best:h[k]||0,today:n,left:Math.max(0,3-n)})}
+  if(a==='my'){const k=p.name+'|'+p.cell,h=store.get('dg_demo_hall',DEMO_HALL),t=store.get('dg_demo_today',{});const d=new Date().toDateString();const n=(t.d===d&&t[k])||0;const pr=demoPrayList().some(x=>x.by===k&&x.d===todayStr()),lim=3+(pr?1:0);return Promise.resolve({best:h[k]||0,wbest:h[k]||0,today:n,limit:lim,prayed:pr,left:Math.max(0,lim-n)})}
 }
 function demoPost(b){
   if(b.action==='score'){const k=b.name+'|'+b.cell,h=store.get('dg_demo_hall',DEMO_HALL),t=store.get('dg_demo_today',{});const d=new Date().toDateString();if(t.d!==d){for(const x in t)delete t[x];t.d=d}
-    if((t[k]||0)>=3)return Promise.resolve({ok:false,reason:'limit',left:0});t[k]=(t[k]||0)+1;store.set('dg_demo_today',t);
+    const lim=3+(demoPrayList().some(x=>x.by===k&&x.d===todayStr())?1:0);if((t[k]||0)>=lim)return Promise.resolve({ok:false,reason:'limit',left:0});t[k]=(t[k]||0)+1;store.set('dg_demo_today',t);
     if(!h[k]||h[k]<b.score)h[k]=b.score;store.set('dg_demo_hall',h);const best=h[k];const all=Object.values(h);
-    return Promise.resolve({ok:true,best,rank:all.filter(v=>v>best).length+1,players:all.length,left:3-t[k]})}
+    return Promise.resolve({ok:true,best,wbest:best,week:gameWeek(),rank:all.filter(v=>v>best).length+1,players:all.length,left:lim-t[k]})}
   if(b.action==='hat'){return Promise.resolve({ok:true})}
   if(b.action==='pray'){const L=demoPrayList(),t=todayStr(),k=b.name+'|'+b.cell;if(L.some(x=>x.by===k&&x.d===t))return Promise.resolve({ok:false,reason:'done'});if(/시발|씨발|병신|ㅅㅂ/.test(b.msg))return Promise.resolve({ok:false,reason:'bad_word'});L.unshift({cell:b.cell,name:b.anon?'':b.name,msg:b.msg,by:k,d:t});store.set('dg_demo_pray',L);return Promise.resolve({ok:true})}
 }
@@ -428,7 +431,7 @@ function renderCell(){
 }
 
 /* ===== 3. 당근 뽑기 ===== */
-let mine3={best:0,left:3};
+let mine3={best:0,wbest:0,left:3,limit:3,prayed:false};
 async function refreshMy(){if(!me)return;try{mine3=await api('my',{name:me.name,cell:me.cell})}catch(e){}}
 function holeHTML(inner){return `<div class="hole up" style="width:84px;pointer-events:none"><div class="snow"></div><div class="pit"></div><div class="mask">${inner}</div></div>`}
 function renderLobby(){
@@ -436,18 +439,30 @@ function renderLobby(){
   const practice=me&&mine3.left<=0;
   let h=`<div class="card mt" style="text-align:center"><div class="prev">${holeHTML(`<div class="it rab">${RAB_S}</div>`)}${holeHTML(`<div class="it"><img src="${CARROTS[1]}" alt=""></div>`)}${holeHTML(`<div class="it"><img src="${AV.santa}" alt=""></div>`)}</div>
     <h2 style="font-size:26px;margin-top:6px">30초 당근 뽑기</h2><div class="sub" style="font-size:13.5px;line-height:1.6;margin-top:6px">쏙 올라온 당근을 눌러 뽑아요. 잠자는 토끼는 깨우지 말고,<br>모자 쓴 당근이는 <b style="color:var(--org)">+3개</b>!</div>
-    <div class="stats"><div class="stat"><small>내 최고 기록</small><b style="color:var(--org)">${me?mine3.best+'개':'-'}</b></div><div class="stat"><small>오늘 남은 기회</small><b>${me?mine3.left+' / 3':'3 / 3'}</b></div></div>
+    <div class="stats"><div class="stat"><small>이번 주 내 최고</small><b style="color:var(--org)">${me?(mine3.wbest||0)+'개':'-'}</b></div><div class="stat"><small>오늘 남은 기회</small><b>${me?mine3.left+' / '+(mine3.limit||3):'3 / 3'}</b></div></div>
+    ${me?(mine3.prayed?`<div class="gbonus"><img src="${FACE.excited}" alt="">기도 당근 보너스 +1판 받았어요!</div>`:`<button class="gbonus" id="gpray"><img src="${FACE.happy}" alt="">기도 당근 보내고 1판 더 받기 <b style="margin-left:auto">›</b></button>`):'<div class="sub" style="margin-top:8px">기도 당근을 보낸 날은 하루 4판까지!</div>'}
     <button class="btn" id="start">${practice?'연습하기 (기록 안 남음)':'시작하기'}</button>
     <div class="sub" style="margin-top:8px">${me?`${esc(me.name)} · ${esc(me.cell)} 이름으로 기록돼요 <u id="chgme" style="cursor:pointer">변경</u>`:'게임이 끝나면 실명으로 랭킹에 등록해요'}</div></div>`;
-  h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:16px">명예의 전당</h2><span class="sub">개인 최고 기록</span></div>`+
-    (G.top.length?G.top.map((x,i)=>`<div class="r"><i style="color:${i===0?'var(--org)':'inherit'}">${i===0?'🔥':i+1}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join(''):'<div class="r sub">아직 기록이 없어요. 첫 기록의 주인공이 되어 보세요!</div>')+'</div>';
+  const GW=G.week||gameWeek(),T=G.top||[];
+  h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:16px">${GW}주차 챔피언 도전 중</h2><span class="sub">${GW_RANGE[GW-1]} · 일요일에 새로 시작</span></div>`+
+    (T.length?`<div class="champ1">${CHAMP}<div style="flex:1"><div class="sub">지금 1위</div><b style="font-size:17px">${esc(T[0].name)}</b> <span class="sub">${esc(T[0].cell)}</span></div><div class="pp-big" style="font-size:28px">${T[0].score}<small>개</small></div></div>`+
+      T.slice(1).map((x,i)=>`<div class="r"><i>${1+T.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')
+    :'<div class="r sub">이번 주 첫 기록의 주인공이 되어 보세요!</div>')+'</div>';
+  const CH=G.champs||[];
+  h+=`<div class="card mt"><h2 style="font-size:16px">역대 챔피언</h2><div class="hist">`+
+    CH.map(c=>c.name?`<div>${CHAMP}<b>${esc(c.name)}</b><small>${c.w}주차 · ${esc(c.cell)}</small><small style="color:var(--org)">${c.score}개</small></div>`:`<div><div class="q">-</div><b>${c.w}주차</b><small>기록 없음</small></div>`).join('')+
+    `<div class="now"><div class="q">?</div><b>${GW}주차</b><small>진행 중</small><small style="color:var(--org)">${GW_RANGE[GW-1].split('~').pop()} 마감</small></div>`+
+    (GW<3?`<div class="lock"><div class="q">🤫</div><b>3주차</b><small>게임이 바뀌어요!</small><small>12/6 공개</small></div>`:'')+`</div></div>`;
+  const BEST=G.best||[];
+  if(BEST.length)h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:15px">역대 최고 기록</h2><span class="sub">기간 전체</span></div>`+BEST.map((x,i)=>`<div class="r" style="font-size:13px"><i>${1+BEST.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')+'</div>';
   if(G.cells.length){const mx=Math.max(...G.cells.map(c=>c.avg));
-    h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">셀 대항전</h2><span class="sub">셀원 최고 기록 상위 3명 평균</span></div>`+
+    h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">셀 대항전</h2><span class="sub">이번 주 셀원 최고 기록 상위 3명 평균</span></div>`+
     G.cells.map((c,i)=>`<div class="rrow"><div style="width:18px;font-size:12px;font-weight:800;color:var(--sub)">${i+1}</div><div class="n">${esc(c.cell)}</div><div class="bar" style="flex:1;height:9px;margin:0"><i style="width:${c.avg/mx*100}%;background:${i===0?'var(--org)':'var(--org2)'}"></i></div><div class="v">${c.avg}</div></div>`).join('')+
     `<div class="sub" style="margin-top:6px">게임 기록은 온도·시상과 별개예요. 재미로만!</div></div>`}
-  h+=`<div class="card mt sub" style="line-height:1.7;background:var(--hill)">당근 +1 · 모자 쓴 당근이 +3 · 토끼를 깨우면 −2, 콤보 초기화<br>놓친 당근도 콤보가 끊겨요. 콤보 10마다 보너스 +2!<br>마지막 10초는 당근이 더 빨리 나와요. 하루 3판까지 랭킹에 올라가요.</div>`;
+  h+=`<div class="card mt sub" style="line-height:1.7;background:var(--hill)">당근 +1 · 모자 쓴 당근이 +3 · ${gameWeek()>=2?'황금 당근 +5 · ':''}토끼를 깨우면 −2, 콤보 초기화<br>놓친 당근도 콤보가 끊겨요. 콤보 10마다 보너스 +2!<br>마지막 10초는 당근이 더 빨리 나와요. 하루 3판까지 랭킹에 올라가요. (기도 당근을 보낸 날은 4판)</div>`;
   el.innerHTML=h;
   $('start').onclick=()=>begin(practice);
+  const gp=$('gpray');if(gp)gp.onclick=()=>openPray();
   const cm=$('chgme');if(cm)cm.onclick=()=>{me=null;store.set('dg_me',null);renderLobby()};
 }
 
@@ -459,7 +474,7 @@ function begin(practice){
    <div class="tbar"><i id="tb"></i></div><div class="sub" id="tl" style="text-align:right;font-weight:700;margin-top:4px">30초</div><div class="field" id="field"></div>${practice?'<div class="sub" style="text-align:center;margin-top:10px">연습 모드 · 오늘 기회를 다 써서 기록은 남지 않아요</div>':''}`;
   holes=[];const f=$('field');
   for(let i=0;i<9;i++){const h=document.createElement('div');h.className='hole';h.innerHTML='<div class="snow"></div><div class="pit"></div><div class="mask"></div>';f.appendChild(h);holes.push({el:h,mask:h.querySelector('.mask'),type:null,timer:0});h.addEventListener('pointerdown',e=>{e.preventDefault();tap(i)})}
-  st={score:0,combo:0,maxc:0,car:0,hat:0,rab:0,t0:0,run:false,practice,lv:0,maxlv:0};
+  st={score:0,combo:0,maxc:0,car:0,hat:0,rab:0,gold:0,goldN:0,up:gameWeek()>=2,t0:0,run:false,practice,lv:0,maxlv:0};
   $('pager').classList.add('lock');$('nav').classList.add('lock');
   const c=$('count');let n=3;c.textContent=n;c.classList.add('on');
   const iv=setInterval(()=>{n--;if(n>0)c.textContent=n;else{clearInterval(iv);c.classList.remove('on');st.run=true;st.t0=performance.now();spawnT=0;raf=requestAnimationFrame(loop)}},700);
@@ -475,55 +490,61 @@ function loop(now){
 /* 숨은 하드 모드: 콤보 10·20·30마다 몰래 한 단계씩 어려워지고, 놓치거나 토끼를 깨우면 한 단계 내려가요.
    나오는 간격은 그대로 두고 '보이는 시간'만 줄이고 토끼 비율을 늘려서, 잘하는 사람일수록 최고점이 무한정 오르지 않게 해요. */
 const HARD=[{show:1,rab:.15},{show:.8,rab:.2},{show:.62,rab:.25},{show:.48,rab:.3}];
+/* 게임 주차(일~토). 2주차부터 기본 난이도 상승 + 황금 당근(+5) */
+const gameWeek=()=>{const t=todayStr();return Math.max(1,Math.min(5,Math.floor((new Date(t+'T00:00:00Z')-new Date('2026-11-22T00:00:00Z'))/864e5/7)+1))};
+const GW_RANGE=['11/22~11/28','11/29~12/5','12/6~12/12','12/13~12/19','12/20'];
+const GOLD=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" ><ellipse cx="47" cy="30" rx="9" ry="16" transform="rotate(-32 47 30)" fill="#8DBA8A"/><ellipse cx="73" cy="30" rx="9" ry="16" transform="rotate(32 73 30)" fill="#7FAF7D"/><ellipse cx="60" cy="24" rx="9.5" ry="18" fill="#9CC59A"/><path d="M22 66 C22 30 98 30 98 66 C98 90 76 112 60 112 C44 112 22 90 22 66Z" fill="#F5C542"/><rect x="34" y="92" width="10" height="3.6" rx="1.8" fill="#DDA62B"/><rect x="74" y="98" width="9" height="3.6" rx="1.8" fill="#DDA62B"/><path d="M41.50 71.80 Q46.00 65.40 50.50 71.80" fill="none" stroke="#2A2730" stroke-width="3.20" stroke-linecap="round"/><path d="M69.50 71.80 Q74.00 65.40 78.50 71.80" fill="none" stroke="#2A2730" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="43.00" cy="77.00" rx="5.20" ry="3.20" fill="#F07F72"/><ellipse cx="77.00" cy="77.00" rx="5.20" ry="3.20" fill="#F07F72"/><path d="M55.20 75.50 A4.80 4.80 0 0 0 64.80 75.50Z" fill="#2A2730"/><ellipse cx="60.00" cy="78.80" rx="2.60" ry="1.50" fill="#F27C8A"/><path d="M100 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD95A"/><path d="M16 44 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FFD95A"/></svg>`;
+const GOLD_SRC='data:image/svg+xml;utf8,'+encodeURIComponent(GOLD);
 function setLv(n){st.lv=Math.max(0,Math.min(3,n));st.maxlv=Math.max(st.maxlv,st.lv)}
 function spawn(fast){
   const H=HARD[st.lv];if(holes.filter(h=>h.type).length>=(fast?4:3))return;
   const free=holes.map((h,i)=>i).filter(i=>!holes[i].type);if(!free.length)return;
   const i=free[Math.floor(Math.random()*free.length)],h=holes[i],r=Math.random();
-  h.type=r<H.rab?'rab':r<H.rab+.11?'hat':'car';
-  h.mask.innerHTML=h.type==='rab'?`<div class="it rab">${RAB_S}</div>`:`<div class="it"><img src="${h.type==='hat'?AV.santa:CARROTS[Math.floor(Math.random()*CARROTS.length)]}" alt=""></div>`;
+  const rab=H.rab+(st.up?.05:0),sh=H.show*(st.up?.9:1);
+  h.type=st.up&&st.goldN<2&&Math.random()<.035?'gold':r<rab?'rab':r<rab+.11?'hat':'car';if(h.type==='gold')st.goldN++;
+  h.mask.innerHTML=h.type==='rab'?`<div class="it rab">${RAB_S}</div>`:`<div class="it"><img src="${h.type==='gold'?GOLD_SRC:h.type==='hat'?AV.santa:CARROTS[Math.floor(Math.random()*CARROTS.length)]}" alt=""></div>`;
   h.el.className='hole';void h.el.offsetWidth;h.el.classList.add('up');
-  h.timer=setTimeout(()=>hide(i),(h.type==='hat'?650:fast?720:950)*H.show*(0.9+Math.random()*0.2));
+  h.timer=setTimeout(()=>hide(i),(h.type==='gold'?520:h.type==='hat'?650:fast?720:950)*sh*(0.9+Math.random()*0.2));
 }
 function hide(i){const h=holes[i];if(!h.type)return;if(h.type!=='rab'&&st&&st.run){st.combo=0;$('combo').textContent='×0';setLv(st.lv-1)}h.el.classList.remove('up');h.type=null;setTimeout(()=>{if(!holes[i].type)holes[i].mask.innerHTML=''},160)}
 function fx(i,t,bad){const f=document.createElement('div');f.className='fx'+(bad?' bad':'');f.textContent=t;holes[i].el.appendChild(f);setTimeout(()=>f.remove(),620)}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 /* 숨은 이벤트: 11/30 13:10~13:12(한국 시간) 동안 토끼를 눌러도 점수·콤보 유지 */
 const EV_FROM=Date.UTC(2026,10,30,4,10),EV_TO=Date.UTC(2026,10,30,4,13);
-const evNoComboLoss=()=>false;
+const evNoComboLoss=()=>{const t=Date.now();return t>=EV_FROM&&t<EV_TO};
 function tap(i){
   const h=holes[i];if(!st||!st.run||!h.type)return;clearTimeout(h.timer);
   if(h.type==='rab'){const ev=evNoComboLoss();if(!ev){st.score=Math.max(0,st.score-2);st.combo=0;setLv(st.lv-1)}st.rab++;h.mask.querySelector('.it').innerHTML=RAB_W;h.el.classList.add('bonk');fx(i,ev?'깼다!':'깼다! −2',true);buzz(60)}
-  else{const add=h.type==='hat'?3:1;st.combo++;st.maxc=Math.max(st.maxc,st.combo);const bonus=st.combo%10===0?2:0;if(bonus)setLv(st.lv+1);st.score+=add+bonus;h.type==='hat'?st.hat++:st.car++;h.el.classList.add('hit');fx(i,(add===3?'+3':'쏙! +1')+(bonus?' 🔥+2':''));buzz(15)}
+  else{const add=h.type==='gold'?5:h.type==='hat'?3:1;st.combo++;st.maxc=Math.max(st.maxc,st.combo);const bonus=st.combo%10===0?2:0;if(bonus)setLv(st.lv+1);st.score+=add+bonus;h.type==='gold'?st.gold++:h.type==='hat'?st.hat++:st.car++;h.el.classList.add('hit');fx(i,(add===5?'황금 +5!':add===3?'+3':'쏙! +1')+(bonus?' 🔥+2':''));buzz(15)}
   $('score').textContent=st.score;$('combo').textContent='×'+st.combo;h.type=null;
   setTimeout(()=>{if(!holes[i].type){holes[i].el.className='hole';holes[i].mask.innerHTML=''}},260);
 }
 async function end(){
   st.run=false;cancelAnimationFrame(raf);holes.forEach(h=>{clearTimeout(h.timer);h.type=null});
   $('pager').classList.remove('lock');$('nav').classList.remove('lock');
-  const R=st;const prevBest=me?mine3.best:0;
+  const R=st;const prevBest=me?(mine3.wbest||0):0;
   showResult(R,prevBest,null);
   if(me&&!R.practice)submit(R);
 }
 function showResult(R,prevBest,srv){
   const el=$('p2');const rec=R.score>prevBest&&R.score>0&&!R.practice;
   el.scrollTop=0;
-  el.innerHTML=`<div class="res">${rec?'<div class="badge">🔥 개인 신기록!</div>':''}<div class="face">${rec?CHAMP:CALM}</div>
+  el.innerHTML=`<div class="res">${rec?'<div class="badge">🔥 이번 주 신기록!</div>':''}<div class="face">${rec?CHAMP:CALM}</div>
     <div class="sub" style="font-size:15px;font-weight:700">30초 동안 뽑은 당근</div><div class="huge">${R.score}<span>개</span></div>
-    <div class="sub" style="font-size:14px">${R.practice?'연습 기록이에요':rec?(prevBest?`이전 최고 ${prevBest}개 → <b style="color:var(--ink)">+${R.score-prevBest}개</b>`:'첫 기록이에요!'):(me?`최고 기록 ${prevBest}개까지 ${Math.max(0,prevBest-R.score)}개 남았어요`:'')}</div></div>
-    <div class="rows"><div><span>뽑은 당근</span><b>${R.car}개</b></div><div><span>모자 쓴 당근이</span><b>${R.hat}번</b></div><div><span>깨워 버린 토끼</span><b>${R.rab}번</b></div><div><span>최대 콤보</span><b>×${R.maxc}</b></div></div>
+    <div class="sub" style="font-size:14px">${R.practice?'연습 기록이에요':rec?(prevBest?`이전 최고 ${prevBest}개 → <b style="color:var(--ink)">+${R.score-prevBest}개</b>`:'첫 기록이에요!'):(me?`이번 주 최고 ${prevBest}개까지 ${Math.max(0,prevBest-R.score)}개 남았어요`:'')}</div></div>
+    <div class="rows"><div><span>뽑은 당근</span><b>${R.car}개</b></div><div><span>모자 쓴 당근이</span><b>${R.hat}번</b></div>${R.gold?`<div><span>황금 당근</span><b>${R.gold}번</b></div>`:''}<div><span>깨워 버린 토끼</span><b>${R.rab}번</b></div><div><span>최대 콤보</span><b>×${R.maxc}</b></div></div>
     <div class="card mt reg" id="reg"></div>
-    <button class="btn" id="again">한 번 더</button><button class="btn ghost" id="toLobby">명예의 전당 보기</button>`;
+    <button class="btn" id="again">한 번 더</button><button class="btn ghost" id="toLobby">챔피언 순위 보기</button>`;
   $('again').onclick=()=>begin(me&&mine3.left<=0);
   $('toLobby').onclick=async()=>{await reload();renderLobby()};
   renderReg(R,srv);
 }
 function renderReg(R,srv){
   const el=$('reg');if(!el)return;
-  if(R.practice){el.innerHTML='<b>연습 모드</b><div class="sub">오늘 3판을 모두 써서 이 기록은 랭킹에 올라가지 않아요. 내일 다시 도전!</div>';return}
+  if(R.practice){el.innerHTML=`<b>연습 모드</b><div class="sub">오늘 ${mine3.limit||3}판을 모두 써서 이 기록은 랭킹에 올라가지 않아요. ${mine3.prayed?'내일 다시 도전!':'기도 당근을 보내면 1판 더 할 수 있어요!'}</div>`;return}
   if(me){
-    el.innerHTML=srv?(srv.ok?`<div class="row sp"><div><div class="sub">랭킹 등록</div><b>${esc(me.name)} · ${esc(me.cell)}</b></div><b style="color:var(--org)">전체 ${srv.rank}위 / ${srv.players}명</b></div><div class="sub" style="margin-top:6px">오늘 남은 기회 ${srv.left}판</div>`
-      :`<b>등록하지 못했어요</b><div class="sub">${srv.reason==='limit'?'오늘 3판을 모두 썼어요. 내일 다시 도전!':srv.reason==='not_in_roster'?'명단에서 이름을 찾지 못했어요. 이름을 다시 골라 주세요.':'잠시 후 다시 시도해 주세요.'}</div>`)
+    el.innerHTML=srv?(srv.ok?`<div class="row sp"><div><div class="sub">랭킹 등록</div><b>${esc(me.name)} · ${esc(me.cell)}</b></div><b style="color:var(--org)">${srv.week||gameWeek()}주차 ${srv.rank}위 / ${srv.players}명</b></div><div class="sub" style="margin-top:6px">오늘 남은 기회 ${srv.left}판</div>`
+      :`<b>등록하지 못했어요</b><div class="sub">${srv.reason==='limit'?`오늘 ${mine3.limit||3}판을 모두 썼어요. 내일 다시 도전!`:srv.reason==='not_in_roster'?'명단에서 이름을 찾지 못했어요. 이름을 다시 골라 주세요.':'잠시 후 다시 시도해 주세요.'}</div>`)
       :`<div class="sub">${esc(me.name)} · ${esc(me.cell)} 이름으로 등록하는 중…</div>`;
     return;
   }
@@ -541,7 +562,7 @@ function renderReg(R,srv){
 }
 async function submit(R){
   let r;try{r=await post({action:'score',name:me.name,cell:me.cell,score:R.score,combo:R.maxc})}catch(e){r={ok:false}}
-  if(r.ok)mine3={best:r.best,left:r.left};else if(r.reason==='limit')mine3.left=0;
+  if(r.ok)mine3=Object.assign({},mine3,{best:r.best,wbest:r.wbest,left:r.left});else if(r.reason==='limit')mine3.left=0;
   renderReg(R,r);reload();
 }
 
@@ -623,6 +644,18 @@ function renderMy(){
   $('chgme').onclick=()=>{pv='search';renderMy()};
   const pb=$('praybtn2');if(pb)pb.onclick=()=>openPray();
 }
+/* 2주차 첫 입장 팝업 (사람마다 한 번) */
+function w2Pop(){
+  if(gameWeek()!==2||store.get('dg_w2pop',false))return;store.set('dg_w2pop',true);
+  let wrap=$('ppwrap');if(!wrap){wrap=document.createElement('div');wrap.className='pp-wrap';wrap.id='ppwrap';document.body.appendChild(wrap);wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('on')})}
+  const li=(img,t)=>`<div class="pp-me" style="justify-content:flex-start;gap:10px;margin-top:8px;font-size:14px">${img}<span>${t}</span></div>`;
+  wrap.innerHTML=`<div class="pp-sheet" style="text-align:center"><img src="${FACE.wow}" style="width:84px;height:84px;object-fit:contain" alt=""><h2 style="font-size:20px;margin-top:4px">청년1부, 당근 좀 캐시네요? 👀</h2><div class="sub" style="margin-top:4px">1주차에 너무 잘해서… 2주차부터 난이도 상승!</div>
+    <div style="text-align:left;margin-top:10px">${li(`<img src="${FACE.basic}" style="width:32px;height:32px;object-fit:contain" alt="">`,'당근이 더 빨리 숨어요')}${li('<span style="font-size:22px;width:32px;text-align:center">💤</span>','잠자는 토끼가 늘어났어요')}
+    <div class="pp-me" style="justify-content:flex-start;gap:10px;margin-top:8px;font-size:14px;background:#FFF6D9"><img src="${GOLD_SRC}" style="width:32px;height:32px" alt=""><span>NEW! 황금 당근 등장 <b style="color:#D08A00">+5</b><br><span class="sub" style="font-size:11.5px">아주 잠깐만 나타나요</span></span></div></div>
+    <div class="sub" style="margin-top:12px">그리고… <b style="color:var(--ink)">3주차엔 게임이 바뀐대요</b> 🤫</div>
+    <button class="btn" id="w2go">도전하기</button></div>`;
+  wrap.classList.add('on');$('w2go').onclick=()=>wrap.classList.remove('on');
+}
 function openPray(){
   if(!me){afterPick='pray';pv='search';go(1);renderMy();return}
   let wrap=$('ppwrap');if(!wrap){wrap=document.createElement('div');wrap.className='pp-wrap';wrap.id='ppwrap';document.body.appendChild(wrap);wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('on')})}
@@ -646,7 +679,7 @@ function openPray(){
   $('ppsend').onclick=async()=>{const b=$('ppsend');const text=pick>=0?PRESETS[pick]:msg.value.trim();if(!text){toast('한마디를 골라 주세요');return}
     b.disabled=true;b.textContent='보내는 중…';let r;try{r=await post({action:'pray',name:me.name,cell:me.cell,msg:text,anon})}catch(e){r={ok:false}}
     if(r.ok||r.reason==='done'){wrap.classList.remove('on');if(r.ok){toast('기도 당근을 보냈어요!');const PR=D.pray||(D.pray={total:0,today:0,feed:[]});PR.total++;PR.today++;PR.feed.unshift({cell:me.cell,name:anon?'':me.name,msg:text})}else toast('오늘은 이미 보냈어요');
-      if(myP){myP.pray.today=true;if(r.ok)myP.pray.dates.push(todayStr())}renderPeople();reload().then(()=>{if(!$('ppwrap')||!$('ppwrap').classList.contains('on'))renderPeople()})}
+      if(myP){myP.pray.today=true;if(r.ok)myP.pray.dates.push(todayStr())}renderPeople();refreshMy().then(()=>{if(!(st&&st.run)&&!$('reg'))renderLobby()});reload().then(()=>{if(!$('ppwrap')||!$('ppwrap').classList.contains('on'))renderPeople()})}
     else{b.disabled=false;b.textContent='기도 당근 보내기 · 오늘 1번';toast(r.reason==='bad_word'?'바르고 고운 말로 다시 써 주세요':r.reason==='not_in_roster'?'명단에서 이름을 찾지 못했어요. 이름을 다시 골라 주세요':'보내지 못했어요. 잠시 후 다시 시도해 주세요')}};
 }
 
@@ -827,7 +860,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin(
 const pager=$('pager'),navB=[...document.querySelectorAll('nav button')];
 function go(i){pager.scrollTo({left:pager.clientWidth*i,behavior:'smooth'})}
 navB.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===2&&viewCell!==myCell&&myCell){viewCell=myCell;renderCell()}go(i)});
-let sT=0;pager.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);navB.forEach((b,k)=>b.classList.toggle('on',k===i))},60)});
+let sT=0;pager.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);navB.forEach((b,k)=>b.classList.toggle('on',k===i));if(i===3&&!(st&&st.run))w2Pop()},60)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st&&st.run){st.run=false;cancelAnimationFrame(raf);$('pager').classList.remove('lock');$('nav').classList.remove('lock');renderLobby()}});
 
 async function reload(){try{D=await api('data');normalize();$('chip').textContent=D.week>=5?'고백데이 · 12/20':`${D.week}주차 결과 · ${WEEK_END[D.week-1]}까지`}catch(e){if(!D)$('chip').textContent='연결 안 됨'}}
