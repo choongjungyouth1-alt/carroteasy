@@ -96,7 +96,7 @@ h2{font-size:19px;font-weight:850;margin:0}
 .wk b{display:block;font-size:14px;font-weight:900}.wk .c{font-size:10.5px;color:var(--sub);font-weight:700}.wk .s{font-size:11px;font-weight:800;color:var(--org)}
 .wk.lock img{filter:grayscale(1);opacity:.35}.wk.lock b{color:#B8A898}
 .wk .cc{margin-top:8px;border-top:1px solid #E9E1D6;padding-top:4px}.wk .cc div{margin-top:5px}.wk .cc em{font-style:normal;font-size:10.5px;font-weight:900;color:var(--org)}.wk .cc p{font-size:12px;font-weight:900;margin-top:1px}.wk .cc p span{font-size:10.5px;color:var(--sub);font-weight:700;margin-left:2px}
-.b3h,.b3{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr)) 64px;gap:6px;align-items:center}.b3h{margin-top:10px;font-size:11px;font-weight:800;color:var(--sub);text-align:center}.b3h span:first-child{text-align:left}.b3{padding:5px 0;border-top:1px solid var(--line)}.b3 b{font-size:13px}.b3 input{width:100%;box-sizing:border-box;border:0;background:#F4F1EC;border-radius:10px;padding:9px 4px;text-align:center;font:800 15px P,system-ui;color:var(--ink)}.b3 .av{text-align:center;line-height:1.15}.b3 .av b{display:block;font-size:16px;color:var(--org)}.b3 .av small{font-size:10px;color:var(--sub);font-weight:700}
+.b3h,.b3{display:grid;grid-template-columns:62px repeat(2,minmax(0,1fr)) 64px;gap:6px;align-items:center}.b3h{margin-top:10px;font-size:11px;font-weight:800;color:var(--sub);text-align:center}.b3h span:first-child{text-align:left}.b3{padding:5px 0;border-top:1px solid var(--line)}.b3 b{font-size:13px}.b3 input{width:100%;box-sizing:border-box;border:0;background:#F4F1EC;border-radius:10px;padding:9px 4px;text-align:center;font:800 15px P,system-ui;color:var(--ink)}.b3 .av{text-align:center;line-height:1.15}.b3 .av b{display:block;font-size:16px;color:var(--org)}.b3 .av small{font-size:10px;color:var(--sub);font-weight:700}
 .ctabs{display:flex;background:#F4F1EC;border-radius:12px;padding:3px;margin:8px 0 4px}.ctabs button{flex:1;border:0;background:none;font:800 12px P,system-ui;color:var(--sub);padding:7px;border-radius:9px;cursor:pointer}.ctabs button.on{background:#fff;color:var(--ink)}
 .pp-ttl{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 2px}.pp-ttl h2{font-size:21px;font-weight:900}
 .pp-big{font-size:34px;font-weight:900;color:var(--org);line-height:1.05}.pp-big small{font-size:14px;color:var(--ink);font-weight:800;margin-left:2px}
@@ -467,7 +467,7 @@ function renderLobby(){
     <div class="cc">${kv('참여왕',c.part?`${esc(c.part.cell)}<span>${c.part.plays}판</span>`:'-')}${kv('실력왕',c.skill?`${esc(c.skill.cell)}<span>${c.skill.avg}</span>`:'-')}</div></div>`;
   h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">역대 챔피언</h2><span class="sub">주마다 개인 · 셀 챔피언</span></div><div class="hist">`+
     CH.map(card).join('')+
-    (GW<4?`<div class="wk lock"><div class="w">${GW+1}주차</div><img src="${FACE.basic}" alt=""><b>${GW_RANGE[GW].split('~')[0]} 시작</b><div class="c">&nbsp;</div><div class="s">-</div><div class="cc">${kv('참여왕','-')}${kv('실력왕','-')}</div></div>`:'')+`</div></div>`;
+    (GW<4?`<div class="wk lock"><div class="w">${GW+1}주차</div><img src="${FACE.basic}" alt=""><b>곧 게임이<br>바뀌어요!</b><div class="c">&nbsp;</div><div class="s">-</div><div class="cc">${kv('참여왕','-')}${kv('실력왕','-')}</div></div>`:'')+`</div></div>`;
   h+=wkH;
   const BEST=G.best||[];
   if(BEST.length)h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:15px">역대 최고 기록</h2><span class="sub">기간 전체</span></div>`+BEST.map((x,i)=>`<div class="r" style="font-size:13px"><i>${1+BEST.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')+'</div>';
@@ -508,7 +508,7 @@ function loop(now){
 }
 /* 숨은 하드 모드: 콤보 10·20·30마다 몰래 한 단계씩 어려워지고, 놓치거나 토끼를 깨우면 한 단계 내려가요.
    나오는 간격은 그대로 두고 '보이는 시간'만 줄이고 토끼 비율을 늘려서, 잘하는 사람일수록 최고점이 무한정 오르지 않게 해요. */
-const HARD=[{show:1,rab:.15},{show:.8,rab:.2},{show:.62,rab:.25},{show:.48,rab:.3}];
+const HARD=[{show:1,rab:.15},{show:.9,rab:.17},{show:.8,rab:.2},{show:.72,rab:.23}];
 /* 게임 주차(월~일, 온도 주차와 별개). 2주차부터 기본 난이도 상승 + 황금 당근(+5) */
 const gameWeek=()=>{const t=todayStr();return Math.max(1,Math.min(4,Math.floor((new Date(t+'T00:00:00Z')-new Date('2026-11-23T00:00:00Z'))/864e5/7)+1))};
 const GW_RANGE=['~11/29','11/30~12/6','12/7~12/13','12/14~12/20'];
@@ -519,11 +519,11 @@ function spawn(fast){
   const H=HARD[st.lv];if(holes.filter(h=>h.type).length>=(fast?4:3))return;
   const free=holes.map((h,i)=>i).filter(i=>!holes[i].type);if(!free.length)return;
   const i=free[Math.floor(Math.random()*free.length)],h=holes[i],r=Math.random();
-  const rab=H.rab+(st.up?.05:0),sh=H.show*(st.up?.9:1);
-  h.type=st.up&&st.goldN<2&&Math.random()<.035?'gold':r<rab?'rab':r<rab+.11?'hat':'car';if(h.type==='gold')st.goldN++;
+  const rab=H.rab+(st.up?.02:0),sh=H.show*(st.up?.96:1);
+  h.type=st.up&&st.goldN<1&&Math.random()<.015?'gold':r<rab?'rab':r<rab+.11?'hat':'car';if(h.type==='gold')st.goldN++;
   h.mask.innerHTML=h.type==='rab'?`<div class="it rab">${RAB_S}</div>`:`<div class="it"><img src="${h.type==='gold'?GOLD_SRC:h.type==='hat'?AV.santa:CARROTS[Math.floor(Math.random()*CARROTS.length)]}" alt=""></div>`;
   h.el.className='hole';void h.el.offsetWidth;h.el.classList.add('up');
-  h.timer=setTimeout(()=>hide(i),(h.type==='gold'?520:h.type==='hat'?650:fast?720:950)*sh*(0.9+Math.random()*0.2));
+  h.timer=setTimeout(()=>hide(i),(h.type==='gold'?400:h.type==='hat'?650:fast?720:950)*sh*(0.9+Math.random()*0.2));
 }
 function hide(i){const h=holes[i];if(!h.type)return;if(h.type!=='rab'&&st&&st.run){st.combo=0;$('combo').textContent='×0';setLv(st.lv-1)}h.el.classList.remove('up');h.type=null;setTimeout(()=>{if(!holes[i].type)holes[i].mask.innerHTML=''},160)}
 function fx(i,t,bad){const f=document.createElement('div');f.className='fx'+(bad?' bad':'');f.textContent=t;holes[i].el.appendChild(f);setTimeout(()=>f.remove(),620)}
@@ -675,6 +675,19 @@ function w2Pop(){
     <button class="btn" id="w2go">도전하기</button></div>`;
   wrap.classList.add('on');$('w2go').onclick=()=>wrap.classList.remove('on');
 }
+/* 주차 집계 완료 안내 (공개된 주차마다 한 번, 2주차부터) */
+function weekNotice(){
+  const W=D.week;if(!(W>=2&&W<=4)||store.get('dg_notice_'+W,false))return;store.set('dg_notice_'+W,true);
+  let wrap=$('ppwrap');if(!wrap){wrap=document.createElement('div');wrap.className='pp-wrap';wrap.id='ppwrap';document.body.appendChild(wrap);wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('on')})}
+  wrap.innerHTML=`<div class="pp-sheet" style="text-align:center"><img src="${FACE.excited}" style="width:84px;height:84px;object-fit:contain" alt="">
+    <h2 style="font-size:20px;margin-top:4px">${W}주차 집계가 완료됐어요!</h2><div class="sub" style="margin-top:4px">우리 셀 온도에 ${W}주차 참여가 반영됐어요.</div>
+    <div class="pp-me" style="display:block;text-align:left;line-height:1.6;margin-top:14px;font-size:14px">내 <b>기도의 골방 · 금요성치회 · ${M3(W)}</b> 출석 체크가 안 되어 있다면 <b style="color:var(--org)">셀 리더나 임원단에게 꼭 알려 주세요!</b></div>
+    <div class="sub" style="margin-top:12px">그리고… <b style="color:var(--ink)">곧 게임이 바뀌어요</b> 🔥</div>
+    <button class="btn" id="ntcell">우리 셀 출석 확인하기</button><button class="btn" id="ntclose" style="background:none;color:var(--sub);margin-top:2px;padding:10px 0">닫기</button></div>`;
+  wrap.classList.add('on');
+  $('ntclose').onclick=()=>wrap.classList.remove('on');
+  $('ntcell').onclick=()=>{wrap.classList.remove('on');go(2)};
+}
 function openPray(){
   if(!me){afterPick='pray';pv='search';go(1);renderMy();return}
   let wrap=$('ppwrap');if(!wrap){wrap=document.createElement('div');wrap.className='pp-wrap';wrap.id='ppwrap';document.body.appendChild(wrap);wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('on')})}
@@ -717,10 +730,10 @@ function renderLogin(msg){
   $('abody').innerHTML=`<div class="card"><h3>임원단 비밀번호</h3><div class="sub">${DEMO?'예시 모드: 아무 비밀번호나 넣어도 돼요':'Apps Script에 등록한 관리자 비밀번호를 넣어 주세요'}</div>
    <div class="fld" style="grid-template-columns:1fr"><input id="apw" type="password" autocomplete="current-password" placeholder="비밀번호"></div>
    ${msg?`<div class="warn">${esc(msg)}</div>`:''}<button class="btn dark" id="alogin">들어가기</button></div>`;
-  const go=async()=>{apw=$('apw').value;if(!apw)return;$('alogin').textContent='확인 중…';const r=await aload();if(r.ok){try{sessionStorage.setItem('dg_apw',apw)}catch(e){}renderAdmin()}else renderLogin({bad_pw:'비밀번호가 맞지 않아요',locked:'여러 번 틀려서 10분 동안 잠겼어요',no_pw:'Apps Script 스크립트 속성에 ADMIN_PW를 먼저 등록해 주세요'}[r.reason]||'연결하지 못했어요')};
+  const go=async()=>{apw=$('apw').value;if(!apw)return;$('alogin').textContent='확인 중…';const r=await aload();if(r.ok){try{sessionStorage.setItem('dg_apw',apw)}catch(e){}renderAdmin()}else renderLogin({bad_pw:'비밀번호가 맞지 않아요',locked:'여러 번 틀려서 10분 동안 잠겼어요',no_pw:'Apps Script 스크립트 속성에 ADMIN_PW를 먼저 등록해 주세요'}[r.reason]||('연결하지 못했어요 · '+(r.reason||'응답 없음')))};
   $('alogin').onclick=go;$('apw').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('apw').focus(),50);
 }
-async function aload(){let r;try{r=await apost('admin_load')}catch(e){r={ok:false}}if(r.ok){A=r;if(!ac)ac=A.cells[0].name;if(!aState.init){aw=Math.max(1,A.rules.week);aState.init=1}}return r}
+async function aload(){let r;try{r=await apost('admin_load')}catch(e){r={ok:false,reason:'서버 응답을 읽지 못함 ('+(e&&e.message||e)+')'}}if(r.ok){A=r;if(!ac)ac=A.cells[0].name;if(!aState.init){aw=Math.max(1,A.rules.week);aState.init=1}}return r}
 function renderAdmin(){
   $('atabs').innerHTML=ATABS.map(([k,n])=>`<button data-k="${k}" class="${atab===k?'on':''}">${n}</button>`).join('');
   $('atabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{atab=b.dataset.k;renderAdmin()});
@@ -832,15 +845,15 @@ function admRules(){
   const R=aState.r||(aState.r={g:R0.g,f:R0.f,m:R0.m,bw:R0.bw,bm:R0.bm});
   const B=aState.b||(aState.b=Object.fromEntries(A.cells.map(c=>[c.name,c.base])));
   const RC=aState.rc||(aState.rc=Object.fromEntries(A.cells.map(c=>[c.name,((A.recent||{})[c.name]||['','','']).slice()])));
-  const PV=Math.min(W+1,4),avg3=v=>v.every(x=>x!==''&&x!=null&&!isNaN(x))?Math.round((+v[0]+ +v[1]+ +v[2])/3*100)/100:null;
+  const PV=Math.min(W+1,4),avg3=v=>v.slice(0,2).every(x=>x!==''&&x!=null&&!isNaN(x))?Math.round((+v[0]+ +v[1])/2*100)/100:null;
   const F=[['g','기도의 골방 최대 칸'],['f','금요성치회 최대 칸'],['m','셀모임 최대 칸'],['bw','버닝 주차'],['bm','버닝 배수 (기도의 골방·금요성치회만)']];
   const now=calcTemps(R0,Object.fromEntries(A.cells.map(c=>[c.name,c.base]))),nw=calcTemps(Object.assign({},R0,R),B);
   const rchg=JSON.stringify(R)!==JSON.stringify({g:R0.g,f:R0.f,m:R0.m,bw:R0.bw,bm:R0.bm}),changed=rchg||A.cells.some(c=>+B[c.name]!==c.base);
   $('abody').innerHTML=`<div class="card"><h3>온도 규칙</h3><div class="sub" style="line-height:1.6">미션마다 받는 칸 = 최대 칸 × (참여 인원 ÷ 평소 인원, 최대 100%). 1칸 = 2°C. 버닝 주차엔 기도의 골방·금요성치회만 × 버닝 배수. 5주차 고백데이엔 모든 셀이 32칸(100°C)이 돼요.</div>
    <div class="fld">${F.map(([k,l])=>`<label>${l}<input type="number" step="1" inputmode="numeric" data-k="${k}" value="${R[k]}"></label>`).join('')}</div></div>
-   <div class="card mt"><h3>셀별 기준 인원 · 최근 3주 셀모임 평균</h3><div class="sub" style="line-height:1.6">최근 3주 셀모임 참여 인원을 넣으면 평균을 계산해 기준 인원으로 써요. 공개되지 않아요.<br><b style="color:var(--ink)">이미 공개한 1~${W}주차 온도는 바뀌지 않아요.</b> 새 기준은 ${W+1}주차부터 적용돼요.</div>
-   <div class="b3h"><span>셀</span><span>인원 1</span><span>인원 2</span><span>인원 3</span><span>평균</span></div>
-   ${A.cells.map(c=>{const v=RC[c.name],a=avg3(v);return `<div class="b3"><b>${esc(c.name)}</b>${[0,1,2].map(k=>`<input type="number" min="0" step="1" inputmode="numeric" data-rc="${esc(c.name)}" data-k3="${k}" value="${v[k]}">`).join('')}<span class="av">${a!=null?`<b>${a}</b><small>지금 ${c.base}</small>`:`<b style="color:var(--sub)">${c.base}</b><small>그대로</small>`}</span></div>`}).join('')}</div>
+   <div class="card mt"><h3>셀별 기준 인원 · 최근 2주 셀모임 평균</h3><div class="sub" style="line-height:1.6">최근 2주 셀모임 참여 인원을 넣으면 평균을 계산해 기준 인원으로 써요. 공개되지 않아요.<br><b style="color:var(--ink)">이미 공개한 1~${W}주차 온도는 바뀌지 않아요.</b> 새 기준은 ${W+1}주차부터 적용돼요.</div>
+   <div class="b3h"><span>셀</span><span>인원 1</span><span>인원 2</span><span>평균</span></div>
+   ${A.cells.map(c=>{const v=RC[c.name],a=avg3(v);return `<div class="b3"><b>${esc(c.name)}</b>${[0,1].map(k=>`<input type="number" min="0" step="1" inputmode="numeric" data-rc="${esc(c.name)}" data-k3="${k}" value="${v[k]}">`).join('')}<span class="av">${a!=null?`<b>${a}</b><small>지금 ${c.base}</small>`:`<b style="color:var(--sub)">${c.base}</b><small>그대로</small>`}</span></div>`}).join('')}</div>
    <div class="card mt"><div class="row sp"><h3>미리보기 · ${PV}주차까지 온도</h3><span class="sub">저장 전 · 같은 참여라고 가정</span></div><table class="tbl"><thead><tr><th>셀</th><th>지금</th><th>바꾸면</th><th>차이(°C)</th></tr></thead><tbody>
    ${A.cells.map(c=>{const a=snap(now[c.name][PV]),b=snap(nw[c.name][PV]),d=Math.round((b-a)*10)/10;return `<tr><td>${esc(c.name)}</td><td>${a}°</td><td><b>${b}°</b></td><td class="${d<0?'dn':d>0?'up':''}">${d>0?'+':''}${d}</td></tr>`}).join('')}</tbody></table>
    ${rchg?'<div class="warn">최대 칸·버닝 규칙을 바꾸면 이미 공개된 주차의 온도도 다시 계산돼요.</div>':''}
@@ -848,7 +861,7 @@ function admRules(){
   $('abody').querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{R[i.dataset.k]=+i.value;admRules()});
   $('abody').querySelectorAll('[data-rc]').forEach(i=>i.onchange=()=>{const n=i.dataset.rc,v=RC[n];v[+i.dataset.k3]=i.value===''?'':+i.value;const a=avg3(v);B[n]=a!=null&&a>0?a:A.cells.find(c=>c.name===n).base;const y=$('abody').scrollTop;admRules();$('abody').scrollTop=y});
   $('rreset').onclick=()=>{aState.r=null;aState.b=null;aState.rc=null;admRules()};
-  $('rsave').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 저장';return}saveDo(b,'admin_save_rules',{rules:R,bases:B,recent:Object.fromEntries(Object.entries(RC).filter(([n,v])=>avg3(v)!=null))},'규칙을 저장했어요').then(()=>{aState.r=null;aState.b=null;aState.rc=null})};
+  $('rsave').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 저장';return}saveDo(b,'admin_save_rules',{rules:R,bases:B,recent:Object.fromEntries(Object.entries(RC).filter(([n,v])=>avg3(v)!=null).map(([n,v])=>[n,v.slice(0,2)]))},'규칙을 저장했어요').then(()=>{aState.r=null;aState.b=null;aState.rc=null})};
 }
 function admRoster(){
   const L=byOrd(ac,A.roster.filter(r=>r.cell===ac));
@@ -914,7 +927,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin(
 const pager=$('pager'),navB=[...document.querySelectorAll('nav button')];
 function go(i){pager.scrollTo({left:pager.clientWidth*i,behavior:'smooth'})}
 navB.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===2&&viewCell!==myCell&&myCell){viewCell=myCell;renderCell()}go(i)});
-let sT=0;pager.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);navB.forEach((b,k)=>b.classList.toggle('on',k===i));if(i===3&&!(st&&st.run))w2Pop()},60)});
+let sT=0;pager.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);navB.forEach((b,k)=>b.classList.toggle('on',k===i))},60)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st&&st.run){st.run=false;cancelAnimationFrame(raf);$('pager').classList.remove('lock');$('nav').classList.remove('lock');renderLobby()}});
 
 async function reload(){try{D=await api('data');normalize();$('chip').textContent=D.week>=5?'고백데이 · 12/20':`${D.week}주차 결과 · ${WEEK_END[D.week-1]}까지`}catch(e){if(!D)$('chip').textContent='연결 안 됨'}}
@@ -923,6 +936,7 @@ async function reload(){try{D=await api('data');normalize();$('chip').textConten
   if(!D){$('p0').innerHTML='<div class="empty">데이터를 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.</div>';return}
   await Promise.all([refreshMy(),loadMyP()]);
   renderRank();renderPeople();renderCell();renderLobby();
+  setTimeout(weekNotice,600);
   if(location.hash==='#admin')openAdmin();
   setInterval(async()=>{if(st&&st.run)return;await reload();renderRank();if(pv==='main'&&!($('ppwrap')&&$('ppwrap').classList.contains('on')))renderPeople();if(!(st&&st.run)&&!$('reg'))renderLobby();renderCell()},120000);
 })();
