@@ -88,6 +88,23 @@ h2{font-size:19px;font-weight:850;margin:0}
 .rrow .n{width:52px;font-size:13px;font-weight:700}
 .rrow .v{width:36px;text-align:right;font-size:12px;font-weight:800}
 .medal{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpbadge{display:inline-block;background:#E8F2FC;color:#3F6E9E;font-size:12px;font-weight:900;border-radius:99px;padding:5px 12px}
+.hpprev{display:flex;justify-content:center;gap:4px;margin-top:8px}.hpprev span{width:78px;height:78px}.hpprev svg,.hpstep .im svg,.hpsc .im svg{width:100%;height:100%;display:block}
+.hpfield{position:relative;height:470px;margin-top:10px;border-radius:26px;overflow:hidden;background:linear-gradient(#DCEBFA,#EEF6FF 70%);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hplane{position:absolute;left:0;right:0;height:6px;background:#fff;opacity:.8;border-radius:3px}
+.hpsnow{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;animation:hpfall linear infinite;pointer-events:none}
+@keyframes hpfall{from{transform:translateY(-20px)}to{transform:translateY(500px)}}
+.hpc{position:absolute;left:0;top:0;width:84px;height:84px;cursor:pointer}.hpc svg{width:100%;height:100%;display:block;pointer-events:none}
+.hpc.frozen svg{animation:hpshiver .18s infinite alternate}@keyframes hpshiver{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+.hpc.warm svg{animation:hphop .5s ease-out}@keyframes hphop{40%{transform:translateY(-14px) scale(1.08)}}
+.hpfx{position:absolute;font-weight:900;font-size:19px;color:var(--org);pointer-events:none;animation:hpfx .8s ease-out forwards;white-space:nowrap;text-shadow:0 2px 0 #fff;z-index:3}.hpfx.bad{color:#6C8FB4}
+@keyframes hpfx{to{transform:translateY(-36px);opacity:0}}
+.hppack{position:absolute;width:30px;height:38px;pointer-events:none;transition:left .16s ease-out,top .16s ease-out;z-index:2}.hppack svg{width:100%;height:100%}
+.hpstep{display:flex;align-items:center;gap:10px;background:#F6F3EC;border-radius:16px;padding:10px 12px;margin-top:8px;text-align:left}.hpstep .n{width:26px;height:26px;border-radius:50%;background:var(--org);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}.hpstep .im{width:44px;height:44px;flex:none}.hpstep b{font-size:14px;font-weight:900}.hpstep p{font-size:12px;color:var(--sub);font-weight:600;line-height:1.45;margin:0}
+.hphint{background:#EEF6FF;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:13px;font-weight:800;line-height:1.6;color:#3C5A7A;text-align:left}
+.hpbox{background:#fff;border:2px solid #F6E6DA;border-radius:16px;padding:4px 12px;margin-top:10px}
+.hpsc{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line);text-align:left}.hpsc:first-child{border-top:0}.hpsc .im{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}.hpsc .t{flex:1;font-size:13.5px;font-weight:800;line-height:1.35}.hpsc .t small{font-size:11.5px;color:var(--sub);font-weight:600}.hpsc b{font-size:15px;font-weight:900;color:var(--org)}.hpsc b.bad{color:#6C8FB4;font-size:13px}
+
 .gbonus{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#FFF1E8;border-radius:14px;padding:9px 12px;margin-top:10px;font:800 13px P,system-ui;color:#9A4A1F;text-align:left;cursor:pointer}.gbonus img{width:30px;height:30px;object-fit:contain}
 .champ1{display:flex;align-items:center;gap:12px;background:#FFF6EF;border-radius:16px;padding:10px 12px;margin:8px 0 4px}.champ1 svg{width:58px;height:58px;flex:none}
 .hist{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
@@ -339,6 +356,7 @@ const DEMO_ROSTER = [['이승찬','승찬셀'],['이세윤','세윤셀'],['김�
 function demoApi(a,p){
   if(a==='data') return Promise.resolve(demoBuild());
   if(a==='search'){const q=(p.q||'').replace(/\s/g,'');return Promise.resolve(q.length<2?[]:DEMO_ROSTER.filter(r=>r[0].includes(q)).slice(0,10))}
+  if(a==='praylist'){const L=demoPrayList().concat(Array.from({length:40},(_,i)=>({cell:['세윤셀','진셀','하람셀','승현셀'][i%4],name:i%3?'':DEMO_NAMES[i%16],msg:PRESETS[i%3],d:'2026-11-'+String(29-Math.floor(i/6)).padStart(2,'0')})));const f=+p.from||0;return Promise.resolve({total:L.length,more:f+30<L.length,items:L.slice(f,f+30).map(x=>({cell:x.cell,name:x.name,msg:x.msg,date:x.d,t:'21:00'}))})}
   if(a==='me'){let h=0;for(const ch of p.name)h=(h*31+ch.charCodeAt(0))%9973;const rnd=()=>(h=(h*9301+49297)%233280)/233280;const weeks={};for(let w=1;w<=3;w++)weeks[w]=[rnd()<.75,rnd()<.6,rnd()<.85];
     const dates=demoPrayList().filter(x=>x.by===p.name+'|'+p.cell).map(x=>x.d);['2026-11-22','2026-11-23','2026-11-25'].forEach(d=>dates.push(d));return Promise.resolve({ok:true,lw:3,weeks,pray:{dates,today:dates.includes(todayStr())}})}
   if(a==='my'){const k=p.name+'|'+p.cell,h=store.get('dg_demo_hall',DEMO_HALL),t=store.get('dg_demo_today',{});const d=new Date().toDateString();const n=(t.d===d&&t[k])||0;const pr=demoPrayList().some(x=>x.by===k&&x.d===todayStr()),lim=3+(pr?1:0);return Promise.resolve({best:h[k]||0,wbest:h[k]||0,today:n,limit:lim,prayed:pr,left:Math.max(0,lim-n)})}
@@ -390,7 +408,7 @@ function renderRank(){
     h+=`<div class="note"><b>모든 셀이 100°C를 향해요.</b><br>몇 명이 왔는지보다, 우리 셀이 얼마나 함께했는지가 온도를 올려요.</div>`;
     h+=phaseBanner();
     const g=D.game&&D.game.top&&D.game.top[0];
-    h+=`<button class="card teaser" id="teaser"><img src="${CARROTS[4]}" alt=""><div><div style="font-size:15px;font-weight:900">당근 뽑으러 가기!</div><div class="sub">이번 주 챔피언에 도전해 보세요</div></div><span class="go">도전 ›</span></button>`;
+    h+=`<button class="card teaser" id="teaser"><img src="${CARROTS[4]}" alt=""><div><div style="font-size:15px;font-weight:900">${isHot()?'핫팩 배달하러 가기!':'당근 뽑으러 가기!'}</div><div class="sub">이번 주 챔피언에 도전해 보세요</div></div><span class="go">도전 ›</span></button>`;
     h+='<div class="list">'+L.slice(3).map((c,i)=>{const n=R.now[c.name],mv=R.prev[c.name]-n;const pct=Math.max(0,Math.min(100,(c.temp-36.5)/63.5*100));
       return `<button class="li ${c.name===myCell?'mine':''}" data-cell="${esc(c.name)}"><div class="rk">${n}<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲'+mv:''}</span></div><img src="${avatar(c)}" alt="">
       <div class="bd"><div class="row sp"><b style="font-size:14px">${esc(c.name)}</b><b style="color:var(--org)">${c.temp.toFixed(1)}°C</b></div><div class="bar"><i style="width:${pct}%"></i></div><div style="text-align:right;font-size:10.5px;font-weight:700;color:var(--org)">${D.week}주차 +${c.delta}°C · ${c.dk}칸</div></div></button>`}).join('')+'</div>';
@@ -447,39 +465,43 @@ let mine3={best:0,wbest:0,left:3,limit:3,prayed:false};
 async function refreshMy(){if(!me)return;try{mine3=await api('my',{name:me.name,cell:me.cell})}catch(e){}}
 function holeHTML(inner){return `<div class="hole up" style="width:84px;pointer-events:none"><div class="snow"></div><div class="pit"></div><div class="mask">${inner}</div></div>`}
 function renderLobby(){
-  const el=$('p2');const G=D.game||{top:[],cells:[]};
+  const el=$('p2');const G=D.game||{top:[],cells:[]};if(isHot()&&(G.week||0)<3){G.week=3;G.top=[];G.players=0}
   const practice=me&&mine3.left<=0;
-  let h=`<div class="card mt" style="text-align:center"><div class="prev">${holeHTML(`<div class="it rab">${RAB_S}</div>`)}${holeHTML(`<div class="it"><img src="${CARROTS[1]}" alt=""></div>`)}${holeHTML(`<div class="it"><img src="${AV.santa}" alt=""></div>`)}</div>
-    <h2 style="font-size:26px;margin-top:6px">30초 당근 뽑기</h2><div class="sub" style="font-size:13.5px;line-height:1.6;margin-top:6px">쏙 올라온 당근을 눌러 뽑아요. 잠자는 토끼는 깨우지 말고,<br>모자 쓴 당근이는 <b style="color:var(--org)">+3개</b>!</div>
-    <div class="stats"><div class="stat"><small>이번 주 내 최고</small><b style="color:var(--org)">${me?(mine3.wbest||0)+'개':'-'}</b></div><div class="stat"><small>오늘 남은 기회</small><b>${me?mine3.left+' / '+(mine3.limit||3):'3 / 3'}</b></div></div>
+  const HOT=isHot();
+  let h=(HOT?`<div class="card mt" style="text-align:center"><span class="hpbadge">3주차 새 게임 · 온기 나눔</span><div class="hpprev"><span>${HP_frozenSVG()}</span><span>${HP_warmSVG()}</span><span>${HP_frozenSVG(true)}</span></div>
+    <h2 style="font-size:26px;margin-top:4px">30초 핫팩 배달</h2><div class="sub" style="font-size:13.5px;line-height:1.6;margin-top:6px">꽁꽁 언 당근이를 눌러 핫팩을 던져요.<br>이미 따뜻한 당근이를 또 누르면 <b style="color:var(--org)">콤보가 끊겨요!</b></div>
+    <button class="pp-back" id="hphow" style="margin-top:8px;background:#EEF6FF">게임 방법 보기</button>`:`<div class="card mt" style="text-align:center"><div class="prev">${holeHTML(`<div class="it rab">${RAB_S}</div>`)}${holeHTML(`<div class="it"><img src="${CARROTS[1]}" alt=""></div>`)}${holeHTML(`<div class="it"><img src="${AV.santa}" alt=""></div>`)}</div>
+    <h2 style="font-size:26px;margin-top:6px">30초 당근 뽑기</h2><div class="sub" style="font-size:13.5px;line-height:1.6;margin-top:6px">쏙 올라온 당근을 눌러 뽑아요. 잠자는 토끼는 깨우지 말고,<br>모자 쓴 당근이는 <b style="color:var(--org)">+3개</b>!</div>`)+`
+    <div class="stats"><div class="stat"><small>이번 주 내 최고</small><b style="color:var(--org)">${me?(mine3.wbest||0)+(HOT?'점':'개'):'-'}</b></div><div class="stat"><small>오늘 남은 기회</small><b>${me?mine3.left+' / '+(mine3.limit||3):'3 / 3'}</b></div></div>
     ${me?(mine3.prayed?`<div class="gbonus"><img src="${FACE.excited}" alt="">기도 당근 보너스 +1판 받았어요!</div>`:`<button class="gbonus" id="gpray"><img src="${FACE.happy}" alt="">기도 당근 보내고 1판 더 받기 <b style="margin-left:auto">›</b></button>`):'<div class="sub" style="margin-top:8px">기도 당근을 보낸 날은 하루 4판까지!</div>'}
     <button class="btn" id="start">${practice?'연습하기 (기록 안 남음)':'시작하기'}</button>
     <div class="sub" style="margin-top:8px">${me?`${esc(me.name)} · ${esc(me.cell)} 이름으로 기록돼요 <u id="chgme" style="cursor:pointer">변경</u>`:'게임이 끝나면 실명으로 랭킹에 등록해요'}</div></div>`;
   const GW=G.week||gameWeek(),T=G.top||[];
-  let wkH=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:16px">${GW}주차 챔피언 도전 중</h2><span class="sub">${GW_RANGE[GW-1]} · 월요일에 새로 시작</span></div>`+
-    (T.length?`<div class="champ1">${CHAMP}<div style="flex:1"><div class="sub">지금 1위</div><b style="font-size:17px">${esc(T[0].name)}</b> <span class="sub">${esc(T[0].cell)}</span></div><div class="pp-big" style="font-size:28px">${T[0].score}<small>개</small></div></div>`+
-      T.slice(1).map((x,i)=>`<div class="r"><i>${1+T.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')
+  let wkH=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:16px">${GW}주차 챔피언 도전 중</h2><span class="sub">${GW_RANGE[GW-1]}</span></div>`+
+    (T.length?`<div class="champ1">${CHAMP}<div style="flex:1"><div class="sub">지금 1위</div><b style="font-size:17px">${esc(T[0].name)}</b> <span class="sub">${esc(T[0].cell)}</span></div><div class="pp-big" style="font-size:28px">${T[0].score}<small>${GW_UNIT(GW)}</small></div></div>`+
+      T.slice(1).map((x,i)=>`<div class="r"><i>${1+T.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}${GW_UNIT(GW)}</b></div>`).join('')
     :'<div class="r sub">이번 주 첫 기록의 주인공이 되어 보세요!</div>')+'</div>';
   const CH=G.champs||[];
   const kv=(lbl,v)=>`<div><em>${lbl}</em><p>${v}</p></div>`;
   const card=c=>`<div class="wk ${c.now?'now':''}"><div class="w">${c.w}주차${c.now?' · 진행 중':''}</div>${c.name?(c.now?`<img src="${FACE.wow}" alt="">`:CHAMP):`<img src="${FACE.basic}" alt="" style="opacity:.45">`}
-    <b>${c.name?esc(c.name):'기록 없음'}</b><div class="c">${c.name?esc(c.cell):'&nbsp;'}</div><div class="s">${c.name?(c.now?'지금 ':'')+c.score+'개':'-'}</div>
+    <b>${c.name?esc(c.name):'기록 없음'}</b><div class="c">${c.name?esc(c.cell):'&nbsp;'}</div><div class="s">${c.name?(c.now?'지금 ':'')+c.score+GW_UNIT(c.w):'-'}</div>
     <div class="cc">${kv('참여왕',c.part?`${esc(c.part.cell)}<span>${c.part.plays}판</span>`:'-')}${kv('실력왕',c.skill?`${esc(c.skill.cell)}<span>${c.skill.avg}</span>`:'-')}</div></div>`;
   h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">역대 챔피언</h2><span class="sub">주마다 개인 · 셀 챔피언</span></div><div class="hist">`+
     CH.map(card).join('')+
-    (GW<4?`<div class="wk lock"><div class="w">${GW+1}주차</div><img src="${FACE.basic}" alt=""><b>곧 게임이<br>바뀌어요!</b><div class="c">&nbsp;</div><div class="s">-</div><div class="cc">${kv('참여왕','-')}${kv('실력왕','-')}</div></div>`:'')+`</div></div>`;
+    (GW<4?`<div class="wk lock"><div class="w">${GW+1}주차</div><img src="${FACE.basic}" alt=""><b>${GW<3?'곧 게임이<br>바뀌어요!':'12/14 시작'}</b><div class="c">&nbsp;</div><div class="s">-</div><div class="cc">${kv('참여왕','-')}${kv('실력왕','-')}</div></div>`:'')+`</div></div>`;
   h+=wkH;
   const BEST=G.best||[];
-  if(BEST.length)h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:15px">역대 최고 기록</h2><span class="sub">기간 전체</span></div>`+BEST.map((x,i)=>`<div class="r" style="font-size:13px"><i>${1+BEST.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')+'</div>';
+  if(BEST.length)h+=`<div class="card mt hall"><div class="row sp"><h2 style="font-size:15px">역대 최고 기록</h2><span class="sub">당근 뽑기 · 1~2주차</span></div>`+BEST.map((x,i)=>`<div class="r" style="font-size:13px"><i>${1+BEST.filter(y=>y.score>x.score).length}</i>${esc(x.name)} <span class="sub">${esc(x.cell)}</span><b>${x.score}개</b></div>`).join('')+'</div>';
   const CT=aState.cellTab||'skill',CL=CT==='skill'?(G.cells||[]):(G.cellsPlay||[]),val=c=>CT==='skill'?c.avg:c.plays;
   if(CL.length){const mx=Math.max(...CL.map(val));
     h+=`<div class="card mt"><div class="row sp"><h2 style="font-size:16px">셀 대항전</h2><span class="sub">기간 전체</span></div>
     <div class="ctabs"><button data-t="skill" class="${CT==='skill'?'on':''}">실력 · 상위 3명 평균</button><button data-t="play" class="${CT==='play'?'on':''}">참여 · 플레이 수</button></div>`+
     CL.map((c,i)=>`<div class="rrow"><div style="width:18px;font-size:12px;font-weight:800;color:var(--sub)">${1+CL.filter(x=>val(x)>val(c)).length}</div><div class="n">${esc(c.cell)}</div><div class="bar" style="flex:1;height:9px;margin:0"><i style="width:${val(c)/mx*100}%;background:${i===0?'var(--org)':'var(--org2)'}"></i></div><div class="v">${val(c)}${CT==='play'?'판':''}</div></div>`).join('')+
     `<div class="sub" style="margin-top:6px">게임 기록은 온도·시상과 별개예요. 재미로만!</div></div>`}
-  h+=`<div class="card mt sub" style="line-height:1.7;background:var(--hill)">당근 +1 · 모자 쓴 당근이 +3 · ${gameWeek()>=2?'황금 당근 +5 · ':''}토끼를 깨우면 −2, 콤보 초기화<br>놓친 당근도 콤보가 끊겨요. 콤보 10마다 보너스 +2!<br>마지막 10초는 당근이 더 빨리 나와요. 하루 3판까지 랭킹에 올라가요. (기도 당근을 보낸 날은 4판)</div>`;
+  h+=HOT?`<div class="card mt sub" style="line-height:1.7;background:var(--hill)">언 당근이 +1 · 빠른 당근이 +2 · 산타 당근이(두 번) +3 · 10개 연속 +2<br>이미 따뜻한 당근이를 또 누르거나, 언 당근이를 그냥 보내면 콤보가 끊겨요.<br>시간이 갈수록 더 많이·빨리 와요. 하루 3판까지 랭킹에 올라가요. (기도 당근을 보낸 날은 4판)</div>`:`<div class="card mt sub" style="line-height:1.7;background:var(--hill)">당근 +1 · 모자 쓴 당근이 +3 · ${gameWeek()>=2?'황금 당근 +5 · ':''}토끼를 깨우면 −2, 콤보 초기화<br>놓친 당근도 콤보가 끊겨요. 콤보 10마다 보너스 +2!<br>마지막 10초는 당근이 더 빨리 나와요. 하루 3판까지 랭킹에 올라가요. (기도 당근을 보낸 날은 4판)</div>`;
   el.innerHTML=h;
   $('start').onclick=()=>begin(practice);
+  const hw=$('hphow');if(hw)hw.onclick=()=>hotPop(true);
   const gp=$('gpray');if(gp)gp.onclick=()=>openPray();
   el.querySelectorAll('.ctabs button').forEach(b=>b.onclick=()=>{aState.cellTab=b.dataset.t;const y=el.scrollTop;renderLobby();el.scrollTop=y});
   const cm=$('chgme');if(cm)cm.onclick=()=>{me=null;store.set('dg_me',null);renderLobby()};
@@ -488,6 +510,7 @@ function renderLobby(){
 /* --- 게임 진행 --- */
 const DUR=30000;let st=null,raf=0,spawnT=0,holes=[];
 function begin(practice){
+  if(isHot())return beginHot(practice);
   const el=$('p2');el.scrollTop=0;
   el.innerHTML=`<div class="hud mt"><div class="stat"><small>뽑은 당근</small><b id="score" style="color:var(--org)">0</b></div><div class="stat"><small>콤보</small><b id="combo">×0</b></div></div>
    <div class="tbar"><i id="tb"></i></div><div class="sub" id="tl" style="text-align:right;font-weight:700;margin-top:4px">30초</div><div class="field" id="field"></div>${practice?'<div class="sub" style="text-align:center;margin-top:10px">연습 모드 · 오늘 기회를 다 써서 기록은 남지 않아요</div>':''}`;
@@ -510,8 +533,12 @@ function loop(now){
    나오는 간격은 그대로 두고 '보이는 시간'만 줄이고 토끼 비율을 늘려서, 잘하는 사람일수록 최고점이 무한정 오르지 않게 해요. */
 const HARD=[{show:1,rab:.15},{show:.9,rab:.17},{show:.8,rab:.2},{show:.72,rab:.23}];
 /* 게임 주차(월~일, 온도 주차와 별개). 2주차부터 기본 난이도 상승 + 황금 당근(+5) */
-const gameWeek=()=>{const t=todayStr();return Math.max(1,Math.min(4,Math.floor((new Date(t+'T00:00:00Z')-new Date('2026-11-23T00:00:00Z'))/864e5/7)+1))};
-const GW_RANGE=['~11/29','11/30~12/6','12/7~12/13','12/14~12/20'];
+/* 이번 주만: 2주차(당근 뽑기)는 12/6(일) 오후 2:30 마감, 그때부터 3주차 핫팩 배달 */
+const HOT_FROM=Date.UTC(2026,11,6,5,30),isHot=()=>Date.now()>=HOT_FROM;
+const GW_BOUNDS=[Date.UTC(2026,10,29,15,0),HOT_FROM,Date.UTC(2026,11,13,15,0)];
+const gameWeek=()=>{let w=1;GW_BOUNDS.forEach(b=>{if(Date.now()>=b)w++});return w};
+const GW_RANGE=['~11/29','11/30~12/6 오후 2:30','12/6 오후 2:30~12/13','12/14~12/20'];
+const GW_UNIT=w=>w>=3?'점':'개';
 const GOLD=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" ><ellipse cx="47" cy="30" rx="9" ry="16" transform="rotate(-32 47 30)" fill="#8DBA8A"/><ellipse cx="73" cy="30" rx="9" ry="16" transform="rotate(32 73 30)" fill="#7FAF7D"/><ellipse cx="60" cy="24" rx="9.5" ry="18" fill="#9CC59A"/><path d="M22 66 C22 30 98 30 98 66 C98 90 76 112 60 112 C44 112 22 90 22 66Z" fill="#F5C542"/><rect x="34" y="92" width="10" height="3.6" rx="1.8" fill="#DDA62B"/><rect x="74" y="98" width="9" height="3.6" rx="1.8" fill="#DDA62B"/><path d="M41.50 71.80 Q46.00 65.40 50.50 71.80" fill="none" stroke="#2A2730" stroke-width="3.20" stroke-linecap="round"/><path d="M69.50 71.80 Q74.00 65.40 78.50 71.80" fill="none" stroke="#2A2730" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="43.00" cy="77.00" rx="5.20" ry="3.20" fill="#F07F72"/><ellipse cx="77.00" cy="77.00" rx="5.20" ry="3.20" fill="#F07F72"/><path d="M55.20 75.50 A4.80 4.80 0 0 0 64.80 75.50Z" fill="#2A2730"/><ellipse cx="60.00" cy="78.80" rx="2.60" ry="1.50" fill="#F27C8A"/><path d="M100 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD95A"/><path d="M16 44 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FFD95A"/></svg>`;
 const GOLD_SRC='data:image/svg+xml;utf8,'+encodeURIComponent(GOLD);
 function setLv(n){st.lv=Math.max(0,Math.min(3,n));st.maxlv=Math.max(st.maxlv,st.lv)}
@@ -538,8 +565,93 @@ function tap(i){
   $('score').textContent=st.score;$('combo').textContent='×'+st.combo;h.type=null;
   setTimeout(()=>{if(!holes[i].type){holes[i].el.className='hole';holes[i].mask.innerHTML=''}},260);
 }
+/* ===== 3주차: 온기 나눔 · 30초 핫팩 배달 ===== */
+const HP_BODY='<ellipse cx="47" cy="30" rx="9" ry="16" transform="rotate(-32 47 30)" fill="LEAF1"/><ellipse cx="73" cy="30" rx="9" ry="16" transform="rotate(32 73 30)" fill="LEAF2"/><ellipse cx="60" cy="24" rx="9.5" ry="18" fill="LEAF3"/><path d="M22 66 C22 30 98 30 98 66 C98 90 76 112 60 112 C44 112 22 90 22 66Z" fill="HP_BODY"/><rect x="34" y="92" width="10" height="3.6" rx="1.8" fill="STRIPE"/><rect x="74" y="98" width="9" height="3.6" rx="1.8" fill="STRIPE"/>';
+const HP_paint=(o)=>HP_BODY.replace('LEAF1',o.l1).replace('LEAF2',o.l2).replace('LEAF3',o.l3).replace('HP_BODY',o.b).replace(/STRIPE/g,o.s);
+const HP_WARM={l1:'#8DBA8A',l2:'#7FAF7D',l3:'#9CC59A',b:'#F2A56E',s:'#E39060'};
+const HP_ICE={l1:'#A9C9D8',l2:'#9DBFD0',l3:'#B8D5E2',b:'#BFDDF2',s:'#A3C8E6'};
+const HP_HAT='<path d="M30 52 C36 22 84 22 90 52Z" fill="#E8574F"/><rect x="26" y="48" width="68" height="10" rx="5" fill="#fff"/><circle cx="92" cy="30" r="6" fill="#fff"/><path d="M84 40 Q92 30 92 30" stroke="#E8574F" stroke-width="7" fill="none" stroke-linecap="round"/>';
+const HP_FACE_ICE='<path d="M40 70 H51" stroke="#4E6C86" stroke-width="3.2" stroke-linecap="round"/><path d="M69 70 H80" stroke="#4E6C86" stroke-width="3.2" stroke-linecap="round"/><path d="M52 82 q4 -3 8 0 q4 3 8 0" stroke="#4E6C86" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="77" rx="5" ry="3" fill="#9CC2E6"/><ellipse cx="77" cy="77" rx="5" ry="3" fill="#9CC2E6"/><path d="M30 44 l6 3 M88 42 l-5 4 M60 36 v5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+const HP_FACE_WARM='<path d="M41.5 71.8 Q46 65.4 50.5 71.8" fill="none" stroke="#2A2730" stroke-width="3.2" stroke-linecap="round"/><path d="M69.5 71.8 Q74 65.4 78.5 71.8" fill="none" stroke="#2A2730" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="43" cy="77" rx="5.2" ry="3.2" fill="#F07F72"/><ellipse cx="77" cy="77" rx="5.2" ry="3.2" fill="#F07F72"/><path d="M55.2 75.5 A4.8 4.8 0 0 0 64.8 75.5Z" fill="#2A2730"/>';
+const HP_PACK_ON='<g transform="translate(64 86) rotate(-12)"><rect x="0" y="0" width="22" height="18" rx="5" fill="#fff"/><rect x="3" y="3" width="16" height="12" rx="3" fill="#F6C24A"/><path d="M8 9 h6 M11 6 v6" stroke="#E07A2C" stroke-width="2" stroke-linecap="round"/></g>';
+const HP_svg=(inner)=>`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const HP_frozenSVG=(santa)=>HP_svg(HP_paint(HP_ICE)+HP_FACE_ICE+(santa?HP_HAT:''));
+const HP_halfSVG=()=>HP_svg(HP_paint({l1:'#9CC0B0',l2:'#94B8A6',l3:'#A8C9B9',b:'#D9C3B5',s:'#C7AE9E'})+HP_FACE_ICE+HP_HAT);
+const HP_warmSVG=(santa)=>HP_svg(HP_paint(HP_WARM)+HP_FACE_WARM+HP_PACK_ON+(santa?HP_HAT:''));
+const HP_PACK=HP_svg('<rect x="28" y="20" width="64" height="80" rx="14" fill="#fff"/><rect x="36" y="28" width="48" height="64" rx="10" fill="#F6C24A"/><path d="M50 60 h20 M60 50 v20" stroke="#E07A2C" stroke-width="6" stroke-linecap="round"/>');
+
+let hp=null;
+function beginHot(practice){
+  const el=$('p2');el.scrollTop=0;
+  el.innerHTML=`<div class="hud mt"><div class="stat"><small>온기 점수</small><b id="score" style="color:var(--org)">0</b></div><div class="stat"><small>콤보</small><b id="combo">×0</b></div></div>
+   <div class="tbar"><i id="tb"></i></div><div class="sub" id="tl" style="text-align:right;font-weight:700;margin-top:4px">30초</div><div class="hpfield" id="hpf"></div>${practice?'<div class="sub" style="text-align:center;margin-top:10px">연습 모드 · 오늘 기회를 다 써서 기록은 남지 않아요</div>':''}`;
+  const f=$('hpf'),H=f.clientHeight||470;
+  for(let i=0;i<12;i++){const s=document.createElement('div');s.className='hpsnow';s.style.left=Math.random()*100+'%';s.style.animationDuration=(4+Math.random()*5)+'s';s.style.animationDelay=(-Math.random()*8)+'s';f.appendChild(s)}
+  const lanes=[.2,.5,.8].map(p=>Math.round(H*p));lanes.forEach(y=>{const l=document.createElement('div');l.className='hplane';l.style.top=(y+34)+'px';f.appendChild(l)});
+  st={hot:true,score:0,combo:0,maxc:0,warm:0,fast:0,santa:0,miss:0,run:false,practice,t0:0};
+  hp={list:[],next:0,last:0,lanes};
+  $('pager').classList.add('lock');$('nav').classList.add('lock');
+  const c=$('count');let n=3;c.textContent=n;c.classList.add('on');
+  const iv=setInterval(()=>{n--;if(n>0)c.textContent=n;else{clearInterval(iv);c.classList.remove('on');st.run=true;st.t0=performance.now();hp.last=st.t0;hp.next=0;raf=requestAnimationFrame(hpLoop)}},700);
+}
+function hpSpawn(now){
+  const f=$('hpf');if(!f)return;const W=f.clientWidth,el=(now-st.t0)/DUR;
+  const lane=Math.floor(Math.random()*3),dir=Math.random()<.5?1:-1;
+  const fast=Math.random()<.2+el*.15,santa=!fast&&Math.random()<.12;
+  const speed=(fast?190:95+el*70)*(0.85+Math.random()*.3)*Math.max(.9,W/360);
+  const c={x:dir>0?-90:W+6,y:hp.lanes[lane]-42,dir,speed,fast,santa,hpLeft:santa?2:1,state:'frozen',el:document.createElement('div')};
+  c.el.className='hpc frozen';c.el.innerHTML=HP_frozenSVG(santa);
+  c.el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();hpHit(c)});
+  f.appendChild(c.el);hp.list.push(c);
+}
+function hpFx(x,y,t,bad){const f=$('hpf');if(!f)return;const d=document.createElement('div');d.className='hpfx'+(bad?' bad':'');d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';f.appendChild(d);setTimeout(()=>d.remove(),800)}
+function hpThrow(c){const f=$('hpf');if(!f)return;const p=document.createElement('div');p.className='hppack';p.innerHTML=HP_PACK;p.style.left=(f.clientWidth/2-15)+'px';p.style.top=(f.clientHeight-40)+'px';f.appendChild(p);
+  requestAnimationFrame(()=>{p.style.left=(c.x+28)+'px';p.style.top=(c.y+30)+'px'});setTimeout(()=>p.remove(),180)}
+function hpUpd(){$('score').textContent=st.score;$('combo').textContent='×'+st.combo}
+function hpHit(c){
+  if(!st||!st.run)return;
+  if(c.state==='warm'){st.combo=0;hpFx(c.x+4,c.y-6,'이미 따뜻해요',true);buzz(40);hpUpd();return}
+  hpThrow(c);c.hpLeft--;
+  if(c.hpLeft>0){c.el.innerHTML=HP_halfSVG();hpFx(c.x+16,c.y-6,'한 번 더!');hpUpd();return}
+  c.state='warm';c.el.className='hpc warm';c.el.innerHTML=HP_warmSVG(c.santa);
+  const add=c.santa?3:c.fast?2:1;st.combo++;st.maxc=Math.max(st.maxc,st.combo);const bonus=st.combo%10===0?2:0;
+  st.score+=add+bonus;st.warm++;if(c.fast)st.fast++;if(c.santa)st.santa++;
+  hpFx(c.x+16,c.y-6,'+'+add+(bonus?' 🔥+2':''));buzz(15);hpUpd();
+}
+function hpLoop(now){
+  if(!st||!st.run||!st.hot)return;
+  const dt=Math.min(50,now-hp.last)/1000;hp.last=now;const left=Math.max(0,DUR-(now-st.t0));
+  $('tb').style.transform=`scaleX(${left/DUR})`;$('tl').textContent=Math.ceil(left/1000)+'초';
+  if(now>=hp.next){hpSpawn(now);const el=(now-st.t0)/DUR;hp.next=now+(720-el*360)*(0.7+Math.random()*.6)}
+  const f=$('hpf');const W=f?f.clientWidth:360;
+  hp.list=hp.list.filter(c=>{c.x+=c.dir*c.speed*dt;c.el.style.transform=`translate(${c.x}px,${c.y}px)`;
+    const out=c.dir>0?c.x>W+10:c.x<-100;if(out){if(c.state!=='warm'){st.combo=0;st.miss++;hpUpd()}c.el.remove();return false}return true});
+  if(left<=0)return end();
+  raf=requestAnimationFrame(hpLoop);
+}
+/* 3주차 새 게임 안내 (두 장, 사람마다 한 번 · '게임 방법 보기'로 다시 열기) */
+function hotPop(force){
+  if(!isHot())return false;if(!force&&store.get('dg_hotpop',false))return false;store.set('dg_hotpop',true);
+  let wrap=$('ppwrap');if(!wrap){wrap=document.createElement('div');wrap.className='pp-wrap';wrap.id='ppwrap';document.body.appendChild(wrap);wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('on')})}
+  const step=(n,img,t,d)=>`<div class="hpstep"><div class="n">${n}</div><span class="im">${img}</span><div><b>${t}</b><p>${d}</p></div></div>`;
+  const sc=(img,t,v,bad)=>`<div class="hpsc"><span class="im">${img}</span><span class="t">${t}</span><b class="${bad?'bad':''}">${v}</b></div>`;
+  const p1=`<span class="hpbadge">3주차 새 게임 · 12/6(일) 오후 2:30 오픈</span><h2 style="font-size:20px;margin-top:8px">온기 나눔 · 30초 핫팩 배달</h2><div class="sub" style="margin-top:2px">당근 뽑기는 끝! 이번 주부터는 온기를 나눠요</div>
+    ${step(1,HP_frozenSVG(),'꽁꽁 언 당근이가 지나가요','세 줄로 왼쪽·오른쪽에서 걸어와요')}${step(2,HP_PACK,'언 당근이를 톡! 눌러요','핫팩이 날아가서 당근이를 녹여요')}${step(3,HP_warmSVG(),'따뜻해진 당근이는 웃어요','배에 핫팩이 붙으면 성공! 다음 당근이로')}
+    <div class="hphint">🤫 힌트 · 이 핫팩… 곧 화면 밖, <b style="color:var(--org)">진짜 거리</b>에서도 만나게 될지도 몰라요.</div>
+    <button class="btn" id="hpnext">점수 규칙 보기 ›</button><div class="sub" style="margin-top:6px">1 / 2</div>`;
+  const p2=`<h2 style="font-size:20px">점수는 이렇게 받아요</h2><div class="sub">30초 동안 최대한 많이 녹여 주세요!</div>
+    <div class="hpbox">${sc(HP_frozenSVG(),'언 당근이 녹이기','+1')}${sc(HP_frozenSVG(),'빨리 지나가는 당근이','+2')}${sc(HP_frozenSVG(true),'산타 당근이 (두 번 눌러야 녹아요)','+3')}${sc('<span style="font-size:22px">🔥</span>','10개 연속으로 녹이면 콤보 보너스','+2')}</div>
+    <div style="font-size:14px;font-weight:900;text-align:left;margin-top:12px">이러면 콤보가 끊겨요</div>
+    <div class="hpbox" style="border-color:#DCE9F6">${sc(HP_warmSVG(),'이미 핫팩을 받은 당근이를 또 누르기<br><small>"이미 따뜻해요" — 점수는 그대로, 콤보만 0</small>','콤보 0',1)}${sc(HP_frozenSVG(),'언 당근이를 그냥 지나가게 두기','콤보 0',1)}</div>
+    <div class="sub" style="text-align:left;margin-top:10px;font-size:12px;line-height:1.6">· 시간이 갈수록 당근이가 더 많이, 더 빨리 와요<br>· 하루 3판까지 랭킹 반영 (기도 당근 보낸 날은 4판)</div>
+    <button class="btn" id="hpgo">핫팩 배달하러 가기</button><div class="sub" style="margin-top:6px">2 / 2</div>`;
+  wrap.innerHTML=`<div class="pp-sheet" style="text-align:center" id="hpsheet">${p1}</div>`;wrap.classList.add('on');
+  $('hpnext').onclick=()=>{$('hpsheet').innerHTML=p2;$('hpsheet').scrollTop=0;$('hpgo').onclick=()=>{wrap.classList.remove('on');go(3)}};
+  return true;
+}
+
 async function end(){
-  st.run=false;cancelAnimationFrame(raf);holes.forEach(h=>{clearTimeout(h.timer);h.type=null});
+  st.run=false;cancelAnimationFrame(raf);holes.forEach(h=>{clearTimeout(h.timer);h.type=null});if(hp)hp.list=[];
   $('pager').classList.remove('lock');$('nav').classList.remove('lock');
   const R=st;const prevBest=me?(mine3.wbest||0):0;
   showResult(R,prevBest,null);
@@ -549,9 +661,9 @@ function showResult(R,prevBest,srv){
   const el=$('p2');const rec=R.score>prevBest&&R.score>0&&!R.practice;
   el.scrollTop=0;
   el.innerHTML=`<div class="res">${rec?'<div class="badge">🔥 이번 주 신기록!</div>':''}<div class="face">${rec?CHAMP:CALM}</div>
-    <div class="sub" style="font-size:15px;font-weight:700">30초 동안 뽑은 당근</div><div class="huge">${R.score}<span>개</span></div>
-    <div class="sub" style="font-size:14px">${R.practice?'연습 기록이에요':rec?(prevBest?`이전 최고 ${prevBest}개 → <b style="color:var(--ink)">+${R.score-prevBest}개</b>`:'첫 기록이에요!'):(me?`이번 주 최고 ${prevBest}개까지 ${Math.max(0,prevBest-R.score)}개 남았어요`:'')}</div></div>
-    <div class="rows"><div><span>뽑은 당근</span><b>${R.car}개</b></div><div><span>모자 쓴 당근이</span><b>${R.hat}번</b></div>${R.gold?`<div><span>황금 당근</span><b>${R.gold}번</b></div>`:''}<div><span>깨워 버린 토끼</span><b>${R.rab}번</b></div><div><span>최대 콤보</span><b>×${R.maxc}</b></div></div>
+    <div class="sub" style="font-size:15px;font-weight:700">${R.hot?'30초 동안 나눈 온기':'30초 동안 뽑은 당근'}</div><div class="huge">${R.score}<span>${R.hot?'점':'개'}</span></div>
+    <div class="sub" style="font-size:14px">${R.practice?'연습 기록이에요':rec?(prevBest?`이전 최고 ${prevBest}${R.hot?'점':'개'} → <b style="color:var(--ink)">+${R.score-prevBest}${R.hot?'점':'개'}</b>`:'첫 기록이에요!'):(me?`이번 주 최고 ${prevBest}${R.hot?'점':'개'}까지 ${Math.max(0,prevBest-R.score)}${R.hot?'점':'개'} 남았어요`:'')}</div></div>
+    ${R.hot?`<div class="rows"><div><span>녹인 당근이</span><b>${R.warm}명</b></div><div><span>빠른 당근이</span><b>${R.fast}명</b></div><div><span>산타 당근이</span><b>${R.santa}명</b></div><div><span>놓친 당근이</span><b>${R.miss}명</b></div><div><span>최대 콤보</span><b>×${R.maxc}</b></div></div>`:`<div class="rows"><div><span>뽑은 당근</span><b>${R.car}개</b></div><div><span>모자 쓴 당근이</span><b>${R.hat}번</b></div>${R.gold?`<div><span>황금 당근</span><b>${R.gold}번</b></div>`:''}<div><span>깨워 버린 토끼</span><b>${R.rab}번</b></div><div><span>최대 콤보</span><b>×${R.maxc}</b></div></div>`}
     <div class="card mt reg" id="reg"></div>
     <button class="btn" id="again">한 번 더</button><button class="btn ghost" id="toLobby">챔피언 순위 보기</button>`;
   $('again').onclick=()=>begin(me&&mine3.left<=0);
@@ -563,7 +675,7 @@ function renderReg(R,srv){
   if(R.practice){el.innerHTML=`<b>연습 모드</b><div class="sub">오늘 ${mine3.limit||3}판을 모두 써서 이 기록은 랭킹에 올라가지 않아요. ${mine3.prayed?'내일 다시 도전!':'기도 당근을 보내면 1판 더 할 수 있어요!'}</div>`;return}
   if(me){
     el.innerHTML=srv?(srv.ok?`<div class="row sp"><div><div class="sub">랭킹 등록</div><b>${esc(me.name)} · ${esc(me.cell)}</b></div><b style="color:var(--org)">${srv.week||gameWeek()}주차 ${srv.rank}위 / ${srv.players}명</b></div><div class="sub" style="margin-top:6px">오늘 남은 기회 ${srv.left}판</div>`
-      :`<b>등록하지 못했어요</b><div class="sub">${srv.reason==='limit'?`오늘 ${mine3.limit||3}판을 모두 썼어요. 내일 다시 도전!`:srv.reason==='not_in_roster'?'명단에서 이름을 찾지 못했어요. 이름을 다시 골라 주세요.':'잠시 후 다시 시도해 주세요.'}</div>`)
+      :`<b>등록하지 못했어요</b><div class="sub">${srv.reason==='game_changed'?'당근 뽑기는 마감됐어요! 새로고침하고 핫팩 배달에 도전해 주세요.':srv.reason==='limit'?`오늘 ${mine3.limit||3}판을 모두 썼어요. 내일 다시 도전!`:srv.reason==='not_in_roster'?'명단에서 이름을 찾지 못했어요. 이름을 다시 골라 주세요.':'잠시 후 다시 시도해 주세요.'}</div>`)
       :`<div class="sub">${esc(me.name)} · ${esc(me.cell)} 이름으로 등록하는 중…</div>`;
     return;
   }
@@ -580,7 +692,7 @@ function renderReg(R,srv){
     await refreshMy();showResult(R,mine3.best,null);submit(R)};
 }
 async function submit(R){
-  let r;try{r=await post({action:'score',name:me.name,cell:me.cell,score:R.score,combo:R.maxc})}catch(e){r={ok:false}}
+  let r;try{r=await post({action:'score',name:me.name,cell:me.cell,score:R.score,combo:R.maxc,game:R.hot?'hotpack':'carrot'})}catch(e){r={ok:false}}
   if(r.ok)mine3=Object.assign({},mine3,{best:r.best,wbest:r.wbest,left:r.left});else if(r.reason==='limit')mine3.left=0;
   renderReg(R,r);reload();
 }
@@ -606,7 +718,7 @@ const BASKET=(()=>{const body='<ellipse cx="47" cy="30" rx="9" ry="16" transform
   return `<svg width="64" height="58" viewBox="0 0 86 78" style="flex:none">${c(24,25,.27,-14)}${c(62,25,.27,14)}${c(43,19,.3,0)}<path d="M8 44 H78 L72 72 Q71 76 66 76 H20 Q15 76 14 72Z" fill="#C98E5A"/><rect x="5" y="39" width="76" height="9" rx="4.5" fill="#B57A48"/><path d="M15 57 H71 M17 66 H69" stroke="#B57A48" stroke-width="2.4" stroke-linecap="round"/></svg>`})();
 const feedFace=i=>FACE[['happy','wink','calm','wow','excited'][i%5]];
 function renderPeople(){
-  const el=$('p3');if(pv!=='main')return renderMy();
+  const el=$('p3');if(pv==='prayall')return renderPrayAll();if(pv!=='main')return renderMy();
   const P=D.people||{lw:1,combo3:[],top:[]},PR=D.pray||{total:0,today:0,feed:[]};const LW=Math.max(1,P.lw||1);
   const n3=P.combo3[LW-1]||0;
   let h=`<div class="pp-ttl"><h2>당근이들 둘러보기</h2><span class="sub">매주 토요일 밤 업데이트</span></div>`;
@@ -614,7 +726,7 @@ function renderPeople(){
      <div class="sub" style="line-height:1.5;margin-top:2px">기도의 골방 · 금요성치회 · ${M3(LW)}<br>모두 참석했어요</div></div><div class="pp-big">${n3}<small>명</small></div></div>`;
   const sent=myP&&myP.pray&&myP.pray.today;
   h+=`<div class="card mt"><div class="row" style="gap:12px">${BASKET}<div style="flex:1"><div class="sub">청년1부가 받은 기도 당근</div><div class="pp-big" style="font-size:30px">${PR.total}<small>개</small></div><div class="sub">오늘 ${PR.today}명이 기도 당근을 보냈어요</div></div></div>
-     <div id="ppfeed">${PR.feed.length?PR.feed.slice(0,aState.feedAll?8:3).map((x,i)=>`<div class="pp-feed"><img src="${feedFace(i)}" alt=""><div style="flex:1">${x.name?`<b>${esc(x.name)}</b> · ${esc(x.cell)}`:`${esc(x.cell)} 누군가`}<q>${esc(x.msg)}</q></div></div>`).join('')+(PR.feed.length>3&&!aState.feedAll?'<button class="pp-back" id="feedmore" style="display:block;margin:2px auto 0;background:#F4F1EC">더 보기</button>':''):'<div class="pp-feed"><div class="sub">첫 기도 당근을 보내 주세요!</div></div>'}</div>
+     <div id="ppfeed">${PR.feed.length?PR.feed.slice(0,3).map((x,i)=>`<div class="pp-feed"><img src="${feedFace(i)}" alt=""><div style="flex:1">${x.name?`<b>${esc(x.name)}</b> · ${esc(x.cell)}`:`${esc(x.cell)} 누군가`}<q>${esc(x.msg)}</q></div></div>`).join('')+(PR.total>3?`<button class="pp-back" id="feedmore" style="display:block;margin:4px auto 0;background:#F4F1EC">그동안의 기록 보기 (${PR.total}개) ›</button>`:''):'<div class="pp-feed"><div class="sub">첫 기도 당근을 보내 주세요!</div></div>'}</div>
      <button class="btn" id="praybtn" style="${sent?'background:#E9E1D6;color:var(--sub)':''}">${sent?'오늘의 기도 당근을 보냈어요':'오늘의 기도 당근 보내기'}</button></div>`;
   const tops=P.top||[];
   h+=`<div class="card mt"><div class="row sp"><b style="font-size:15px">지금 가장 꾸준한 당근이</b><span class="sub">이름은 비밀! 나중에 공개돼요</span></div>`+
@@ -625,7 +737,25 @@ function renderPeople(){
   el.innerHTML=h;
   $('tomy').onclick=()=>{pv='my';renderPeople();el.scrollTop=0};
   $('praybtn').onclick=()=>openPray();
-  const fm=$('feedmore');if(fm)fm.onclick=()=>{aState.feedAll=1;renderPeople()};
+  const fm=$('feedmore');if(fm)fm.onclick=()=>{pv='prayall';renderPeople();el.scrollTop=0};
+}
+let PA=null;
+const DOW=['일','월','화','수','목','금','토'];
+const dLabel=d=>{const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}/${x.getDate()} (${DOW[x.getDay()]})`};
+async function renderPrayAll(){
+  const el=$('p3');
+  if(!PA){el.innerHTML='<button class="pp-back" id="ppback">‹ 당근이들</button><div class="empty mt">불러오는 중…</div>';$('ppback').onclick=()=>{pv='main';PA=null;renderPeople()};
+    try{const r=await api('praylist',{from:0});PA={items:r.items||[],total:r.total||0,more:!!r.more}}catch(e){PA={items:[],total:0,more:false,err:1}}if(pv!=='prayall')return}
+  let h=`<button class="pp-back" id="ppback">‹ 당근이들</button><div class="pp-ttl"><h2>기도 당근 기록</h2><span class="sub">모두 ${PA.total}개</span></div>
+    <div class="sub" style="margin-bottom:4px">청년1부를 위해 보낸 기도 당근이에요. 최신순으로 보여요.</div>`;
+  let last='';const groups=[];
+  PA.items.forEach((x,i)=>{if(x.date!==last){groups.push({d:x.date,L:[]});last=x.date}groups[groups.length-1].L.push([x,i])});
+  h+=groups.map(g=>`<div class="card mt"><div class="row sp"><b>${dLabel(g.d)}</b><span class="sub">${g.L.length}개</span></div>${g.L.map(([x,i])=>`<div class="pp-feed"><img src="${feedFace(i)}" alt=""><div style="flex:1">${x.name?`<b>${esc(x.name)}</b> · ${esc(x.cell)}`:`${esc(x.cell)} 누군가`}<q>${esc(x.msg)}</q></div>${x.t?`<span class="sub" style="font-size:11px">${esc(x.t)}</span>`:''}</div>`).join('')}</div>`).join('')
+    ||`<div class="empty mt">${PA.err?'불러오지 못했어요. 잠시 후 다시 열어 주세요.':'아직 기록이 없어요'}</div>`;
+  if(PA.more)h+=`<button class="btn ghost" id="pamore" style="background:#fff">더 보기</button>`;
+  el.innerHTML=h;
+  $('ppback').onclick=()=>{pv='main';PA=null;renderPeople();el.scrollTop=0};
+  const m=$('pamore');if(m)m.onclick=async()=>{m.textContent='불러오는 중…';m.disabled=true;try{const r=await api('praylist',{from:PA.items.length});PA.items=PA.items.concat(r.items||[]);PA.more=!!r.more;PA.total=r.total||PA.total}catch(e){}const y=el.scrollTop;renderPrayAll();el.scrollTop=y};
 }
 function renderMy(){
   const el=$('p3');
@@ -682,7 +812,7 @@ function weekNotice(){
   wrap.innerHTML=`<div class="pp-sheet" style="text-align:center"><img src="${FACE.excited}" style="width:84px;height:84px;object-fit:contain" alt="">
     <h2 style="font-size:20px;margin-top:4px">${W}주차 집계가 완료됐어요!</h2><div class="sub" style="margin-top:4px">우리 셀 온도에 ${W}주차 참여가 반영됐어요.</div>
     <div class="pp-me" style="display:block;text-align:left;line-height:1.6;margin-top:14px;font-size:14px">내 <b>기도의 골방 · 금요성치회 · ${M3(W)}</b> 출석 체크가 안 되어 있다면 <b style="color:var(--org)">셀 리더나 임원단에게 꼭 알려 주세요!</b></div>
-    <div class="sub" style="margin-top:12px">그리고… <b style="color:var(--ink)">곧 게임이 바뀌어요</b> 🔥</div>
+    ${isHot()?'':'<div class="sub" style="margin-top:12px">그리고… <b style="color:var(--ink)">곧 게임이 바뀌어요</b> 🔥</div>'}
     <button class="btn" id="ntcell">우리 셀 출석 확인하기</button><button class="btn" id="ntclose" style="background:none;color:var(--sub);margin-top:2px;padding:10px 0">닫기</button></div>`;
   wrap.classList.add('on');
   $('ntclose').onclick=()=>wrap.classList.remove('on');
@@ -936,9 +1066,10 @@ async function reload(){try{D=await api('data');normalize();$('chip').textConten
   if(!D){$('p0').innerHTML='<div class="empty">데이터를 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.</div>';return}
   await Promise.all([refreshMy(),loadMyP()]);
   renderRank();renderPeople();renderCell();renderLobby();
-  setTimeout(weekNotice,600);
+  if(isHot()){const nb=document.querySelector('nav button[data-i="3"]');if(nb&&nb.lastChild&&nb.lastChild.nodeType===3)nb.lastChild.textContent='핫팩 배달'}
+  setTimeout(()=>{const ppOpen=()=>$('ppwrap')&&$('ppwrap').classList.contains('on');if(!hotPop())weekNotice();else{const iv=setInterval(()=>{if(!ppOpen()){clearInterval(iv);weekNotice()}},800)}},600);
   if(location.hash==='#admin')openAdmin();
-  setInterval(async()=>{if(st&&st.run)return;await reload();renderRank();if(pv==='main'&&!($('ppwrap')&&$('ppwrap').classList.contains('on')))renderPeople();if(!(st&&st.run)&&!$('reg'))renderLobby();renderCell()},120000);
+  setInterval(async()=>{if(st&&st.run)return;await reload();if(isHot()&&!store.get('dg_hotpop',false)&&!(st&&st.run)&&!($('ppwrap')&&$('ppwrap').classList.contains('on')))hotPop();renderRank();if(pv==='main'&&!($('ppwrap')&&$('ppwrap').classList.contains('on')))renderPeople();if(!(st&&st.run)&&!$('reg'))renderLobby();renderCell()},120000);
 })();
 }
 </script>
