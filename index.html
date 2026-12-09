@@ -259,6 +259,7 @@ h2{font-size:19px;font-weight:850;margin:0}
 .btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:13px;margin:0}
 .copy{width:100%;min-height:150px;border:0;background:#F4F1EC;border-radius:12px;padding:12px;font:500 13px/1.6 P,system-ui;color:var(--ink);margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+.miss{color:#D2453B;font-size:10.5px;font-weight:800;line-height:1.3}.miss.il{display:inline-block;margin-left:6px}
 </style>
 </head>
 <body>
@@ -403,7 +404,7 @@ function renderRank(){
     h+=`<div class="row sp" style="margin-top:16px"><h2>지금 가장 뜨거운 셀</h2><span class="sub">매주 토요일 밤 업데이트</span></div>`;
     h+='<div class="podium">'+order.map(([p,c,rk])=>{const big=rk===1,sz=big?96:74;
       return `<button class="pd ${big?'first':''}" data-cell="${esc(c.name)}"><img src="${avatar(c)}" alt="" style="width:${sz}px;height:${sz}px">
-      <div style="text-align:center;margin:4px 0 8px">${c.name===myCell?'<span class="tag">우리 셀</span><br>':''}<span class="nm" style="font-size:${big?16:14}px">${esc(c.name)}</span><div class="tp" style="font-size:${big?15:13}px">${c.temp.toFixed(1)}°C</div></div>
+      <div style="text-align:center;margin:4px 0 8px">${c.name===myCell?'<span class="tag">우리 셀</span><br>':''}<span class="nm" style="font-size:${big?16:14}px">${esc(c.name)}</span>${c.missNow?'<div class="miss">셀 리더 출석 기록 누락</div>':''}<div class="tp" style="font-size:${big?15:13}px">${c.temp.toFixed(1)}°C</div></div>
       <div class="blk" style="height:${rk===1?112:rk===2?80:60}px;font-size:${big?32:24}px">${rk}</div></button>`}).join('')+'</div>';
     h+=`<div class="note"><b>모든 셀이 100°C를 향해요.</b><br>몇 명이 왔는지보다, 우리 셀이 얼마나 함께했는지가 온도를 올려요.</div>`;
     h+=phaseBanner();
@@ -411,7 +412,7 @@ function renderRank(){
     h+=`<button class="card teaser" id="teaser"><img src="${CARROTS[4]}" alt=""><div><div style="font-size:15px;font-weight:900">${isHot()?'핫팩 배달하러 가기!':'당근 뽑으러 가기!'}</div><div class="sub">이번 주 챔피언에 도전해 보세요</div></div><span class="go">도전 ›</span></button>`;
     h+='<div class="list">'+L.slice(3).map((c,i)=>{const n=R.now[c.name],mv=R.prev[c.name]-n;const pct=Math.max(0,Math.min(100,(c.temp-36.5)/63.5*100));
       return `<button class="li ${c.name===myCell?'mine':''}" data-cell="${esc(c.name)}"><div class="rk">${n}<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲'+mv:''}</span></div><img src="${avatar(c)}" alt="">
-      <div class="bd"><div class="row sp"><b style="font-size:14px">${esc(c.name)}</b><b style="color:var(--org)">${c.temp.toFixed(1)}°C</b></div><div class="bar"><i style="width:${pct}%"></i></div><div style="text-align:right;font-size:10.5px;font-weight:700;color:var(--org)">${D.week}주차 +${c.delta}°C · ${c.dk}칸</div></div></button>`}).join('')+'</div>';
+      <div class="bd"><div class="row sp"><b style="font-size:14px">${esc(c.name)}${c.missNow?'<span class="miss il">셀 리더 출석 기록 누락</span>':''}</b><b style="color:var(--org)">${c.temp.toFixed(1)}°C</b></div><div class="bar"><i style="width:${pct}%"></i></div><div style="text-align:right;font-size:10.5px;font-weight:700;color:var(--org)">${D.week}주차 +${c.delta}°C · ${c.dk}칸</div></div></button>`}).join('')+'</div>';
   }
   if(DEMO) h+='<p class="demo">예시 데이터로 보이는 화면이에요</p>';
   el.innerHTML=h;
@@ -436,7 +437,7 @@ function renderCell(){
          :`<div class="viewing"><span>${esc(c.name)} 구경 중</span>${myCell?'<button id="backmine">우리 셀로 ›</button>':''}</div>`;
   h+=`<div class="hero mt"><div class="hill"></div><img class="av" src="${avatar(c)}" alt=""><div class="tube"><i style="height:${pct}%"></i></div><div class="bulb" style="font-size:${c.temp>=100?21:17}px">${c.temp>=100?100:c.temp.toFixed(1)}°</div>
      <div class="tick" style="top:24px">100°</div><div class="tick" style="top:${30+180*(1-(68.5-36.5)/63.5)-8}px">68.5°</div></div>`;
-  h+=`<div class="card mt row"><div style="flex:1"><div class="sub" style="font-weight:700">${esc(c.name)} · 전체 ${R.now[c.name]}위</div><div class="big">${c.temp.toFixed(1)}°C</div>
+  h+=`<div class="card mt row"><div style="flex:1"><div class="sub" style="font-weight:700">${esc(c.name)} · 전체 ${R.now[c.name]}위</div>${c.missNow?`<div class="miss" style="font-size:12px;margin:2px 0">${D.week}주차 셀 리더의 출석 기록이 누락되었어요</div>`:''}<div class="big">${c.temp.toFixed(1)}°C</div>
      <div class="sub">${D.week}주차 <b style="color:var(--org)">+${c.delta}°C (${c.dk}칸)</b></div><div class="sub">${c.kan>=32?'포스터 32번 꼭대기까지 완성!':`포스터 <b style="color:var(--ink)">${c.kan}번 칸</b>까지 · 다음 칸까지 ${c.toNext}°C`}</div></div>
      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="pill">태신자 작정 ${c.pledge}</span><span class="pill">초청 ${c.invite}</span></div></div>`;
   h+=`<div class="card mt"><b style="font-size:14px">주차별 온도</b><div class="wbars">`+[1,2,3,4,5].map(w=>{const t=c.weeks[w-1];
