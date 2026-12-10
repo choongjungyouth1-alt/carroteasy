@@ -1102,7 +1102,7 @@ async function reload(){try{D=await api('data');normalize();$('chip').textConten
   await Promise.all([refreshMy(),loadMyP()]);
   renderRank();renderPeople();renderCell();renderLobby();
   if(isHot()){const nb=document.querySelector('nav button[data-i="3"]');if(nb&&nb.lastChild&&nb.lastChild.nodeType===3)nb.lastChild.textContent='핫팩 배달'}
-  setTimeout(()=>{const ppOpen=()=>$('ppwrap')&&$('ppwrap').classList.contains('on');const seq=[hotPop,nobangPop,weekNotice];const next=()=>{const f=seq.shift();if(!f)return;if(f())setTimeout(()=>{const iv=setInterval(()=>{if(!ppOpen()){clearInterval(iv);next()}},800)},400);else next()};next()},600);
+  setTimeout(()=>{const ppOpen=()=>$('ppwrap')&&$('ppwrap').classList.contains('on');const seq=[nobangPop];const next=()=>{const f=seq.shift();if(!f)return;if(f())setTimeout(()=>{const iv=setInterval(()=>{if(!ppOpen()){clearInterval(iv);next()}},800)},400);else next()};next()},600);
   if(location.hash==='#admin')openAdmin();
   setInterval(async()=>{if(st&&st.run)return;await reload();if(isHot()&&!store.get('dg_hotpop',false)&&!(st&&st.run)&&!($('ppwrap')&&$('ppwrap').classList.contains('on')))hotPop();renderRank();if(pv==='main'&&!($('ppwrap')&&$('ppwrap').classList.contains('on')))renderPeople();if(!(st&&st.run)&&!$('reg'))renderLobby();renderCell()},120000);
 })();
