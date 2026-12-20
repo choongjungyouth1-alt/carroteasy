@@ -407,7 +407,12 @@ function demoPost(b){
 const kanOf = t => t >= 100 ? 32 : Math.max(0, Math.min(31, Math.floor((t - 36.5) / 2 + 1e-9)));
 const snap = t => t >= 100 ? 100 : 36.5 + 2 * kanOf(t);
 function normalize(){D.cells.forEach(c=>{if(c.raw!=null)return;c.raw=c.temp;c.kan=kanOf(c.temp);c.toNext=c.kan>=32?0:Math.round((Math.min(100,36.5+2*(c.kan+1))-c.temp)*10)/10;
-  c.temp=snap(c.raw);c.prev=snap(c.prev);c.weeks=(c.weeks||[]).map(snap);c.delta=Math.round((c.temp-c.prev)*10)/10;c.dk=c.kan-kanOf(c.prev)})}
+  c.temp=snap(c.raw);c.prev=snap(c.prev);c.weeks=(c.weeks||[]).map(snap);c.delta=Math.round((c.temp-c.prev)*10)/10;c.dk=c.kan-kanOf(c.prev);
+  if(D.disp){const nx=c.kan>=32?c.temp:Math.min(100,36.5+2*(c.kan+1));c.temp=disp(c.temp);c.prev=disp(c.prev);c.weeks=c.weeks.map(disp);c.delta=Math.round((c.temp-c.prev)*10)/10;c.toNext=Math.round((disp(nx)-c.temp)*10)/10}})}
+/* 화면 표시용 보정: 원래 온도 A → 80°C, B → 90°C, 100은 그대로 (순위·포스터 칸은 그대로) */
+function disp(t){if(t==null||!D.disp)return t;const[A,B]=D.disp;let v;
+  if(t>=100)v=100;else if(t>=B)v=90+(t-B)*10/(100-B);else if(t>=A)v=80+(t-A)*10/(B-A);else if(t>36.5)v=36.5+(t-36.5)*43.5/(A-36.5);else v=t;
+  return Math.round(v*10)/10}
 const cellOf = n => D.cells.find(c => c.name === n);
 /* 같은 온도(공동 순위)일 때는 셀 이름 가나다순 */
 const sc=c=>c.score!=null?c.score:c.raw;
