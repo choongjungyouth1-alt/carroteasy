@@ -292,7 +292,7 @@ h2{font-size:19px;font-weight:850;margin:0}
 .miss{color:#D2453B;font-size:10.5px;font-weight:800;line-height:1.3}.miss.il{display:inline-block;margin-left:6px}
 
 /* ===== 순위 가림 · 특별 미션 ===== */
-html.night,body.night{background:#0E1533}body.night header{color:#FFF6E6}body.night header small{color:#AEB8D6}body.night #chip{background:#1B2552;color:#E6C27A}
+html.night,body.night{background:#0E1533}body.night{--bg:#0E1533}body.night .panel>h2,body.night .panel>.row>h2,body.night .panel>.row>b,body.night .panel>.row>h1,body.night .panel>h1{color:#FFF6E6}body.night .panel>.row>.sub,body.night .panel>.sub,body.night .panel>p,body.night .panel>.row>span{color:#AEB8D6}body.night .pp-ttl,body.night .pp-ttl h2,body.night .pp-ttl b{color:#FFF6E6}body.night .pp-ttl .sub{color:#AEB8D6}body.night .panel>.pp-back{background:#22305F;color:#FFF6E6}body.night #nav{background:#18224A}body.night #nav button{color:#8C97BC}body.night #nav button.on{color:#E6C27A}body.night header{color:#FFF6E6}body.night header small{color:#AEB8D6}body.night #chip{background:#1B2552;color:#E6C27A}
 #p0.bl{background:#0E1533 radial-gradient(70% 38% at 50% 170px,#222D62 0,rgba(14,21,51,0) 100%) no-repeat;color:#FFF6E6}
 .bl .sub{color:#AEB8D6}
 .bl-top{text-align:center;padding:14px 0 4px}
@@ -464,7 +464,7 @@ const BLIND_FROM=Date.UTC(2026,11,21,15,0);      // 12/22(화) 0시
 const AWARD_AT=Date.UTC(2026,11,27,6,0);         // 12/27(주일) 오후 3시 · 공개까지 남은 시간
 const MISSION_END=Date.UTC(2026,11,26,15,0);     // 특별 미션 마감: 12/26(토)까지
 const isBlind=()=>!!D&&D.week<5&&Date.now()>=BLIND_FROM;
-function nightMode(i){if(i==null){const pg=$('pager');i=pg?Math.round(pg.scrollLeft/(pg.clientWidth||1)):0}const on=isBlind()&&i===0;
+function nightMode(i){if(i==null){const pg=$('pager');i=pg?Math.round(pg.scrollLeft/(pg.clientWidth||1)):0}const on=isBlind();
   document.body.classList.toggle('night',on);document.documentElement.classList.toggle('night',on);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?'#0E1533':'#C4E1FA'}
 const AW_EX={
   cell:['끝까지 손잡아 준 상','웃음 제조기 상','밥심 최고 상','단톡방 불꽃 상','지각해도 꼭 오는 상','기도 줄 안 끊긴 상','새 얼굴 환영 1등 상','셀모임이 기다려진 상','추워도 출석한 상','최고 리액션 상'],
