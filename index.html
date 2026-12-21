@@ -290,6 +290,40 @@ h2{font-size:19px;font-weight:850;margin:0}
 .copy{width:100%;min-height:150px;border:0;background:#F4F1EC;border-radius:12px;padding:12px;font:500 13px/1.6 P,system-ui;color:var(--ink);margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
 .miss{color:#D2453B;font-size:10.5px;font-weight:800;line-height:1.3}.miss.il{display:inline-block;margin-left:6px}
+
+/* ===== 순위 가림 · 특별 미션 ===== */
+#p0.bl{background:radial-gradient(130% 55% at 50% 0,#26306A 0,#0E1533 60%);color:#FFF6E6}
+.bl .sub{color:#AEB8D6}
+.bl-top{text-align:center;padding:14px 0 4px}
+.bl-badge{display:inline-block;border:1.5px solid #E6C27A;color:#E6C27A;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800}
+.bl-h1{margin:10px 0 4px;font-size:23px;font-weight:900;line-height:1.3}
+.cd{display:flex;justify-content:center;gap:6px;margin-top:10px}.cd div{width:56px;border:1.5px solid #E6C27A;background:#1B2552;border-radius:11px;padding:5px 0}.cd b{display:block;font-size:22px;font-weight:900;color:#E6C27A;line-height:1.15}.cd small{font-size:10.5px;color:#C7CEE6}
+.bl-card{background:#18224A;border:1px solid #2C3B70;border-radius:18px;padding:12px 13px;margin-top:12px}
+.bl-hot{background:linear-gradient(180deg,#2A2350,#18224A);border:1.5px solid #D2602A}
+.bl-row{display:flex;align-items:center;gap:10px;background:#22305F;border-radius:12px;padding:8px 10px;margin-top:6px}.bl-row .dt{width:46px;text-align:center;flex:none}.bl-row .dt b{display:block;font-size:15px;color:#E6C27A;line-height:1.1}.bl-row .dt small{font-size:10.5px;color:#AEB8D6}
+.bl-x3{font-size:11px;font-weight:900;color:#141D42;background:#E6C27A;border-radius:99px;padding:3px 8px;flex:none}
+.bl-keep{display:flex;align-items:center;gap:6px;margin-top:12px}.bl-keep span{font-size:11.5px;color:#AEB8D6;font-weight:700;flex:none}.bl-keep button{flex:1;border:1px solid #2C3B70;background:#18224A;color:#FFF6E6;border-radius:99px;padding:8px 6px;font:800 12.5px P,system-ui;cursor:pointer}
+.bl-mis{background:#18224A;border:1.5px solid #E6C27A;border-radius:18px;padding:13px 14px;margin-top:12px}
+.bl-gold{background:#E6C27A;color:#141D42;border:0;border-radius:13px;font:900 15px P,system-ui;cursor:pointer}
+.bl-lock{background:#22305F;color:#8C97BC;border:0;border-radius:13px;font:800 12px P,system-ui;padding:0 12px}
+.awd{position:fixed;inset:0;z-index:40;background:#0E1533;color:#FFF6E6;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.awd.on{display:block}.awd .in{max-width:480px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 28px;display:flex;flex-direction:column;gap:11px}
+.awd .sub{color:#AEB8D6}.awd h1{margin:0;font-size:21px;font-weight:900;line-height:1.35}
+.aw-top{display:flex;align-items:center;gap:8px}.aw-top button{border:0;background:none;color:#AEB8D6;font:700 24px P;cursor:pointer;padding:0 6px 0 0}.aw-top span{margin-left:auto;border:1.5px solid #E6C27A;color:#E6C27A;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:800}
+.aw-bar{display:flex;align-items:center;gap:8px;background:#18224A;border:1px solid #2C3B70;border-radius:12px;padding:9px 12px}.aw-bar button{margin-left:auto;border:0;background:none;color:#E6C27A;font:800 12px P;cursor:pointer}
+.aw-step{display:flex;align-items:baseline;gap:7px;margin-bottom:7px}.aw-step i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#E6C27A;color:#141D42;font-size:11.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;align-self:center}.aw-step b{font-size:14px}.aw-step small{font-size:11px;color:#8C97BC}
+.aw-opts{display:flex;gap:7px}.aw-opt{flex:1;text-align:left;background:#18224A;border:1.5px solid #2C3B70;border-radius:14px;padding:11px 12px;color:#AEB8D6;font:inherit;cursor:pointer;position:relative}.aw-opt b{display:block;font-size:14.5px}.aw-opt small{font-size:11px;color:#8C97BC}.aw-opt.on{background:#22305F;border-color:#E6C27A;color:#FFF6E6}.aw-opt.on small{color:#AEB8D6}.aw-opt.on:after{content:'✓';position:absolute;top:9px;right:10px;width:18px;height:18px;border-radius:50%;background:#E6C27A;color:#141D42;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.aw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.aw-chips button{border:1px solid #2C3B70;background:#18224A;color:#AEB8D6;border-radius:99px;padding:6px 11px;font:800 12.5px P,system-ui;cursor:pointer}.aw-chips button.on{background:#E6C27A;border-color:#E6C27A;color:#141D42}
+.aw-in{width:100%;box-sizing:border-box;background:#18224A;border:1.5px solid #2C3B70;border-radius:12px;padding:11px 12px;color:#FFF6E6;font:800 15px P,system-ui;outline:none}.aw-in:focus{border-color:#E6C27A}.aw-in::placeholder{color:#6F7AA3;font-weight:600}
+textarea.aw-in{resize:none;height:66px;font-weight:600;font-size:14px;line-height:1.5}
+.aw-cnt{text-align:right;font-size:10.5px;color:#8C97BC;margin-top:3px}
+.aw-ex{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.aw-ex button{border:1px dashed #3A4A82;background:none;color:#C7CEE6;border-radius:99px;padding:5px 9px;font:700 11.5px P,system-ui;cursor:pointer}.aw-ex .rf{border:0;color:#E6C27A;font-weight:800}
+.aw-cert{background:#FFFDF8;color:#4A3A2E;border:2px solid #E6C27A;border-radius:12px;padding:12px 14px 14px;text-align:center;position:relative}.aw-cert .t{font-size:20px;font-weight:900;letter-spacing:6px}.aw-cert .t small{font-size:10px;letter-spacing:2px;color:#B08F6E;vertical-align:middle;margin-right:6px}.aw-cert .n{font-size:15px;font-weight:900;color:#D2602A;margin-top:2px;word-break:keep-all}.aw-cert .to{font-size:13px;font-weight:800;margin:6px 0 3px}.aw-cert .m{font-size:12.5px;line-height:1.55;color:#6B5A4C;white-space:pre-wrap;word-break:keep-all;min-height:19px}.aw-cert .pv{position:absolute;right:10px;top:8px;font-size:10px;color:#B08F6E;font-weight:800}.aw-cert .from{font-size:11px;color:#9A8A7C;margin-top:8px}
+.aw-anon{display:flex;flex-direction:column;gap:6px}.aw-anon button{display:flex;align-items:center;gap:10px;text-align:left;background:#18224A;border:1.5px solid #2C3B70;border-radius:12px;padding:9px 12px;color:#AEB8D6;font:inherit;cursor:pointer}.aw-anon button b{font-size:13.5px}.aw-anon button small{display:block;font-size:11px;color:#8C97BC}.aw-anon button i{width:16px;height:16px;border-radius:50%;border:1.5px solid #3A4A82;flex:none}.aw-anon button.on{border-color:#E6C27A;color:#FFF6E6;background:#22305F}.aw-anon button.on i{border:5px solid #E6C27A}
+.aw-note{display:flex;gap:8px;background:#18224A;border:1px dashed #2C3B70;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#AEB8D6;line-height:1.55}.aw-note b{color:#FFF6E6}
+.aw-send{height:50px;width:100%}
+.aw-hits button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #2C3B70;background:none;color:#FFF6E6;padding:11px 4px;font:800 14px P,system-ui;cursor:pointer}.aw-hits button small{color:#AEB8D6;font-weight:600;margin-left:6px}
+.aw-env{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.aw-env i{height:40px;border-radius:9px;background:#18224A;border:1px solid #2C3B70;position:relative;overflow:hidden}.aw-env i:before{content:'';position:absolute;left:0;right:0;top:0;height:20px;background:linear-gradient(to bottom right,#22305F 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,#22305F 50%,transparent 50%) right/50% 100% no-repeat}.aw-env i:after{content:'';position:absolute;left:50%;top:12px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#D2602A}
 </style>
 </head>
 <body>
@@ -399,6 +433,7 @@ function demoPost(b){
     if(!h[k]||h[k]<b.score)h[k]=b.score;store.set('dg_demo_hall',h);const best=h[k];const all=Object.values(h);
     return Promise.resolve({ok:true,best,wbest:best,week:gameWeek(),rank:all.filter(v=>v>best).length+1,players:all.length,left:lim-t[k]})}
   if(b.action==='hat'){return Promise.resolve({ok:true})}
+  if(b.action==='award'){const A=store.get('dg_demo_aw',{total:23,toCell:18,toAll:5,mine:0});A.total++;A[b.to==='all'?'toAll':'toCell']++;A.mine++;store.set('dg_demo_aw',A);return Promise.resolve({ok:true,mine:A.mine,stats:{total:A.total,toCell:A.toCell,toAll:A.toAll}})}
   if(b.action==='pray'){const L=demoPrayList(),t=todayStr(),k=b.name+'|'+b.cell;if(L.some(x=>x.by===k&&x.d===t))return Promise.resolve({ok:false,reason:'done'});if(/시발|씨발|병신|ㅅㅂ/.test(b.msg))return Promise.resolve({ok:false,reason:'bad_word'});L.unshift({cell:b.cell,name:b.anon?'':b.name,msg:b.msg,by:k,d:t});store.set('dg_demo_pray',L);return Promise.resolve({ok:true})}
 }
 
@@ -421,6 +456,105 @@ function ranked(key){return D.cells.slice().sort((a,b)=>(a.noRank?1:0)-(b.noRank
 function rankMap(){const now={},prev={},E=D.cells.filter(x=>!x.noRank),gt=(x,c)=>x.temp>c.temp||(x.temp===c.temp&&sc(x)>sc(c)+1e-9);D.cells.forEach(c=>{if(c.noRank){now[c.name]='-';prev[c.name]='-';return}now[c.name]=1+E.filter(x=>gt(x,c)).length;prev[c.name]=1+E.filter(x=>x.prev>c.prev).length});return{now,prev}}
 const avatar = c => AV[c.hat] || AV.base;
 
+
+/* ===== 순위 가림 · 특별 미션(상장) =====
+ * 12/22 0시부터 '공개 주차'가 5가 될 때까지 순위·온도를 가려요. (시상식 뒤 설정 G10을 5로 바꾸면 풀려요) */
+const BLIND_FROM=Date.UTC(2026,11,21,15,0);      // 12/22(화) 0시
+const AWARD_AT=Date.UTC(2026,11,27,6,0);         // 12/27(주일) 오후 3시 · 공개까지 남은 시간
+const MISSION_END=Date.UTC(2026,11,26,15,0);     // 특별 미션 마감: 12/26(토)까지
+const isBlind=()=>!!D&&D.week<5&&Date.now()>=BLIND_FROM;
+const AW_EX={
+  cell:['끝까지 손잡아 준 상','웃음 제조기 상','밥심 최고 상','단톡방 불꽃 상','지각해도 꼭 오는 상','기도 줄 안 끊긴 상','새 얼굴 환영 1등 상','셀모임이 기다려진 상','추워도 출석한 상','최고 리액션 상'],
+  all:['따뜻한 공동체 상','처음 온 날 반겨 준 상','다시 오고 싶게 한 상','한 해 함께 걸은 상','찬양이 살아 있는 상','금요일 밤을 지킨 상','집 같은 교회 상','2026 제일 고마운 상'],
+  fun:['당근보다 따뜻한 상','100°C 사랑 상','고백데이 진심 상','체온 36.5°C 유지 상']};
+function awPick(to){const L=AW_EX[to].concat(AW_EX.fun);for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L.slice(0,3)}
+function cdHTML(){let ms=Math.max(0,AWARD_AT-Date.now());const p=[864e5,36e5,6e4,1e3].map(u=>{const v=Math.floor(ms/u);ms-=v*u;return String(v).padStart(2,'0')});
+  return ['일','시간','분','초'].map((u,i)=>`<div><b>${p[i]}</b><small>${u}</small></div>`).join('')}
+setInterval(()=>{const e=$('blcd');if(e)e.innerHTML=cdHTML()},1000);
+function renderBlind(){
+  const el=$('p0');el.classList.add('bl');
+  const A=D.awards||{total:0,toCell:0,toAll:0},open=Date.now()<MISSION_END;
+  const row=(d,w,t,sub,x3)=>`<div class="bl-row"><div class="dt"><b>${d}</b><small>${w}</small></div><div style="flex:1;min-width:0"><b style="font-size:14px">${t}</b><div class="sub" style="font-size:11.5px">${sub}</div></div>${x3?'<span class="bl-x3">×3</span>':'<span style="font-size:14px">🎄</span>'}</div>`;
+  let h=`<div class="bl-top"><span class="bl-badge">2026 FORHIM AWARDS</span><h1 class="bl-h1">최종 순위는<br>시상식에서 공개!</h1><div class="sub" style="font-size:13px">12/27(주일) 예배 후 · 엘림실</div><div class="cd" id="blcd">${cdHTML()}</div></div>`;
+  h+=`<div class="bl-card bl-hot"><div class="row sp"><b style="font-size:14.5px">🔥 이번 주가 온도를 올릴 마지막 기회!</b><span style="font-size:11px;color:#F2A56E;font-weight:800">~12/26(토)</span></div>`+
+     row('12/24','목','기도의 골방','올해 마지막 골방이에요',1)+row('12/25','금','성탄절 예배','함께 성탄을 축하해요',0)+row('12/25','금','금요성치회','올해 마지막 금요성치회예요',1)+'</div>';
+  h+=`<div class="bl-keep"><span>가려져도 계속할 수 있어요</span><button id="blTree">🎄 트리 기록 도전</button><button id="blPray">🙏 기도 당근</button></div>`;
+  h+=`<div class="bl-mis"><div class="row sp"><span style="background:#E6C27A;color:#141D42;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:900">${open?'특별 미션 공개!':'특별 미션 마감'}</span><span class="sub" style="font-size:11px">12/21 ~ 12/26</span></div>
+    <div class="row" style="gap:10px;margin-top:10px"><div style="width:44px;height:44px;border-radius:14px;background:#22305F;display:flex;align-items:center;justify-content:center;flex:none;font-size:22px">🏅</div><div><div style="font-size:11.5px;font-weight:800;color:#E6C27A">첫 번째 미션</div><b style="font-size:16px;line-height:1.3">올 한 해, 청년1부에게<br>전하고 싶은 마음이 있다면?</b></div></div>
+    <div class="sub" style="font-size:12.5px;line-height:1.5;margin-top:7px">셀에게, 청년1부 모두에게 직접 이름 지은 상장을 보내 주세요.</div>
+    <div class="row" style="gap:6px;margin-top:11px"><button class="bl-gold" id="awgo" style="flex:1;height:44px" ${open?'':'disabled'}>${open?'상장 만들러 가기':'미션이 마감됐어요'}</button><span class="bl-lock" style="height:44px;display:flex;align-items:center">두 번째 미션 🔒</span></div>
+    ${A.total?`<div class="sub" style="font-size:12px;margin-top:9px;text-align:center">지금까지 봉인된 상장 <b style="color:#E6C27A;font-size:15px">${A.total}</b>장 · 셀에게 ${A.toCell} · 청년1부에게 ${A.toAll}</div>`:''}</div>`;
+  if(DEMO) h+='<p class="demo">예시 데이터로 보이는 화면이에요</p>';
+  el.innerHTML=h;
+  $('blTree').onclick=()=>go(3);$('blPray').onclick=()=>go(1);
+  const g=$('awgo');if(g&&open)g.onclick=()=>openAward();
+}
+let awS=null;
+function awBox(){let b=$('awd');if(!b){b=document.createElement('div');b.className='awd';b.id='awd';document.body.appendChild(b)}return b}
+function openAward(){awS={to:'cell',cell:'',title:'',msg:'',reveal:true,ex:awPick('cell'),view:me?'form':'who'};awBox().classList.add('on');renderAward()}
+function closeAward(){awBox().classList.remove('on')}
+function awTop(){return `<div class="aw-top"><button id="awx" aria-label="닫기">‹</button><b style="font-size:15px">특별 미션</b><span>첫 번째 미션</span></div>`}
+function renderAward(){
+  const b=awBox();
+  if(awS.view==='who'){
+    b.innerHTML=`<div class="in">${awTop()}<h1>먼저 내 이름을 찾아 주세요</h1><div class="sub" style="font-size:12.5px;margin-top:-4px">보내는 사람 이름은 미션 참여 확인에만 쓰여요.</div>
+      <input class="aw-in" id="awq" placeholder="이름 두 글자 이상" autocomplete="off"><div class="aw-hits" id="awhits"></div></div>`;
+    $('awx').onclick=closeAward;
+    let t;$('awq').oninput=e=>{clearTimeout(t);const q=e.target.value.trim();t=setTimeout(async()=>{if(q.length<2){$('awhits').innerHTML='';return}
+      let L=[];try{L=await api('search',{q})}catch(_){}const hs=$('awhits');if(!hs)return;
+      hs.innerHTML=L.length?L.map((r,i)=>`<button data-i="${i}">${esc(r[0])}<small>${esc(r[1])}</small></button>`).join(''):'<div class="sub" style="padding:10px 4px;font-size:13px">명단에서 찾지 못했어요. 임원단에게 알려 주세요.</div>';
+      hs.querySelectorAll('button').forEach(x=>x.onclick=()=>{const r=L[+x.dataset.i];me={name:r[0],cell:r[1]};store.set('dg_me',me);if(!myCell){myCell=me.cell;store.set('dg_cell',myCell)}awS.view='form';renderAward()})},250)};
+    setTimeout(()=>$('awq')&&$('awq').focus(),50);return;
+  }
+  if(awS.view==='done'){
+    const A=awS.stats||D.awards||{total:0,toCell:0,toAll:0},n=Math.min(20,Math.max(A.total||0,1));
+    b.innerHTML=`<div class="in">${awTop()}<div style="text-align:center;padding:16px 0 4px"><div style="font-size:46px">💌</div><h1 style="margin-top:6px">상장이 잘 봉인됐어요!</h1>
+      <div class="sub" style="font-size:13px;line-height:1.6;margin-top:6px">봉투에 담아 두었다가 시상식에서 전해 드려요.<br>${awS.reveal?'받는 쪽에 내 이름이 함께 전해져요.':'받는 쪽에는 내 이름이 비밀로 전해져요.'}</div></div>
+      <div class="bl-card" style="border:1.5px solid #E6C27A"><div class="row sp"><b style="font-size:14px">청년1부 상장 보관함</b><span class="sub" style="font-size:12px">지금까지 <b style="color:#E6C27A;font-size:18px">${A.total||0}</b>장</span></div>
+      <div class="sub" style="font-size:12px;margin-top:6px">셀에게 ${A.toCell||0} · 청년1부에게 ${A.toAll||0}</div><div class="aw-env">${'<i></i>'.repeat(n)}</div></div>
+      <div class="bl-card row" style="gap:10px;margin-top:0"><span style="font-size:20px">📮</span><div style="flex:1"><b style="font-size:13.5px">내가 보낸 상장 ${awS.mine||1}장</b><div class="sub" style="font-size:11.5px">12/27 시상식에서 전해져요</div></div></div>
+      <div class="row" style="gap:7px"><button class="bl-gold" id="awmore" style="flex:1;height:48px">한 장 더 만들기</button><button class="bl-lock" id="awend" style="flex:1;height:48px;font-size:14px;color:#C7CEE6">닫기</button></div></div>`;
+    $('awx').onclick=closeAward;$('awend').onclick=closeAward;$('awmore').onclick=()=>{awS.title='';awS.msg='';awS.ex=awPick(awS.to);awS.view='form';renderAward()};return;
+  }
+  const cells=D.cells.map(c=>c.name).sort((x,y)=>x.localeCompare(y,'ko'));
+  b.innerHTML=`<div class="in">${awTop()}
+    <h1>올 한 해, 고마웠던 우리에게<br>상장을 만들어 주세요</h1><div class="sub" style="font-size:12.5px;margin-top:-4px">셀에게도, 청년1부 모두에게도 보낼 수 있어요.</div>
+    <div class="aw-bar"><span class="sub" style="font-size:11.5px">보내는 사람</span><b style="font-size:14px">${esc(me.name)} · ${esc(me.cell)}</b><button id="awme">바꾸기</button></div>
+    <div><div class="aw-step"><i>1</i><b>누구에게 줄까요?</b></div>
+      <div class="aw-opts"><button class="aw-opt ${awS.to==='cell'?'on':''}" data-to="cell"><b>셀에게</b><small>우리 셀도, 다른 셀도</small></button><button class="aw-opt ${awS.to==='all'?'on':''}" data-to="all"><b>청년1부 모두에게</b><small>공동체 전체에</small></button></div>
+      ${awS.to==='cell'?`<div class="aw-chips">${cells.map(c=>`<button data-c="${esc(c)}" class="${awS.cell===c?'on':''}">${esc(c)}</button>`).join('')}</div>`:''}</div>
+    <div><div class="aw-step"><i>2</i><b>상 이름을 지어 주세요</b><small>직접 지어요</small></div>
+      <input class="aw-in" id="awt" maxlength="15" placeholder="예) ${esc(awS.ex[0])}" value="${esc(awS.title)}" autocomplete="off"><div class="aw-cnt" id="awtc">${awS.title.length}/15</div>
+      <div class="aw-ex" id="awex"><span class="sub" style="font-size:11px">예시</span>${awS.ex.map(x=>`<button data-x="${esc(x)}">${esc(x)}</button>`).join('')}<button class="rf" id="awrf">↻ 다른 예시</button></div></div>
+    <div><div class="aw-step"><i>3</i><b>상장에 쓸 한마디</b></div>
+      <textarea class="aw-in" id="awm" maxlength="60" placeholder="고마웠던 순간이나 하고 싶은 말">${esc(awS.msg)}</textarea><div class="aw-cnt" id="awmc">${awS.msg.length}/60</div></div>
+    <div class="aw-cert"><span class="pv">미리보기</span><div class="t"><small>2026 FORHIM</small>상 장</div><div class="n" id="pvn"></div><div class="to" id="pvt"></div><div class="m" id="pvm"></div><div class="from" id="pvf"></div></div>
+    <div class="aw-anon"><button data-r="1" class="${awS.reveal?'on':''}"><i></i><div><b>받는 쪽에 내 이름 알리기</b><small>상장에 내 이름이 함께 공개돼요</small></div></button><button data-r="0" class="${awS.reveal?'':'on'}"><i></i><div><b>이름 없이 보내기</b><small>받는 쪽에게는 내 이름을 비밀로 해요</small></div></button></div>
+    <div class="aw-note"><span>🔒</span><span>상장은 바로 봉투에 담아 드릴게요. 상 이름·내용과 누가 어디로 보냈는지는 시상식에서 공개될 수 있어요. <b>보내는 사람 이름은 미션 참여 확인에만 쓰여요.</b></span></div>
+    <button class="bl-gold aw-send" id="awsend">상장 봉인해서 보내기</button></div>`;
+  const pv=()=>{const t=awS.title.trim();$('pvn').textContent=t||'(상 이름)';$('pvt').textContent='받는 곳 · '+(awS.to==='all'?'충정 청년1부':(awS.cell||'(셀을 골라 주세요)'));
+    $('pvm').textContent=awS.msg.trim()||'(한마디를 쓰면 여기에 들어가요)';$('pvf').textContent=awS.reveal?`2026. 12. 27 · ${me.cell} ${me.name} 드림`:'2026. 12. 27 · 이름 없이 드림'};pv();
+  $('awx').onclick=closeAward;$('awme').onclick=()=>{awS.view='who';renderAward()};
+  b.querySelectorAll('[data-to]').forEach(x=>x.onclick=()=>{if(awS.to===x.dataset.to)return;awS.to=x.dataset.to;awS.ex=awPick(awS.to);renderAward()});
+  b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{awS.cell=x.dataset.c;b.querySelectorAll('[data-c]').forEach(y=>y.classList.toggle('on',y===x));pv()});
+  b.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{awS.reveal=x.dataset.r==='1';b.querySelectorAll('[data-r]').forEach(y=>y.classList.toggle('on',y===x));pv()});
+  const ti=$('awt'),mi=$('awm');
+  ti.oninput=()=>{awS.title=ti.value;$('awtc').textContent=ti.value.length+'/15';pv()};
+  mi.oninput=()=>{awS.msg=mi.value;$('awmc').textContent=mi.value.length+'/60';pv()};
+  const bindEx=()=>{$('awex').querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{ti.value=x.dataset.x;ti.oninput();ti.focus();try{ti.setSelectionRange(ti.value.length,ti.value.length)}catch(_){}})};bindEx();
+  $('awrf').onclick=()=>{awS.ex=awPick(awS.to);ti.placeholder='예) '+awS.ex[0];$('awex').querySelectorAll('[data-x]').forEach((x,i)=>{x.dataset.x=awS.ex[i];x.textContent=awS.ex[i]})};
+  $('awsend').onclick=async()=>{
+    const title=awS.title.trim(),msg=awS.msg.trim();
+    if(awS.to==='cell'&&!awS.cell)return toast('상장을 받을 셀을 골라 주세요');
+    if(!title)return toast('상 이름을 지어 주세요');
+    if(!msg)return toast('상장에 쓸 한마디를 적어 주세요');
+    const btn=$('awsend');btn.disabled=true;btn.textContent='봉인하는 중…';
+    let r;try{r=await post({action:'award',name:me.name,cell:me.cell,to:awS.to,target:awS.to==='cell'?awS.cell:'',title,msg,reveal:awS.reveal})}catch(e){r={ok:false}}
+    if(r&&r.ok){awS.stats=r.stats;awS.mine=r.mine;if(r.stats)D.awards=r.stats;awS.view='done';renderAward();renderRank();return}
+    btn.disabled=false;btn.textContent='상장 봉인해서 보내기';
+    toast(({closed:'특별 미션이 마감됐어요',limit:'한 사람이 보낼 수 있는 상장을 다 보냈어요',bad_word:'고운 말로 다시 적어 주세요',not_in_roster:'명단에서 이름을 다시 골라 주세요'})[r&&r.reason]||'보내지 못했어요. 다시 시도해 주세요')};
+}
+
 /* ===== 1. 순위 ===== */
 function weekBar(){
   return '<div class="weeks">'+[1,2,3,4,5].map(i=>`<div class="${i===D.week?'now':i<D.week?'past':''}">${i===5?'고백데이':i+'주'+(i===D.burnWeek?' 🔥':'')}</div>`).join('')+'</div>';
@@ -434,6 +568,8 @@ function phaseBanner(){
   return '';
 }
 function renderRank(){
+  if(isBlind())return renderBlind();
+  $('p0').classList.remove('bl');
   const el=$('p0');const R=rankMap();
   let h=weekBar();
   {
@@ -469,16 +605,16 @@ function renderCell(){
   }
   const c=cellOf(viewCell);if(!c){viewCell='';return renderCell()}
   const R=rankMap();const mine=c.name===myCell;
-  const pct=Math.max(0,Math.min(100,(c.temp-36.5)/63.5*100));
+  const B=isBlind();const pct=B?0:Math.max(0,Math.min(100,(c.temp-36.5)/63.5*100));
   let h='';
   h+=mine?`<div class="viewing"><span>우리 셀 · ${esc(c.name)}</span><button id="chgcell">셀 바꾸기</button></div>`
          :`<div class="viewing"><span>${esc(c.name)} 구경 중</span>${myCell?'<button id="backmine">우리 셀로 ›</button>':''}</div>`;
-  h+=`<div class="hero mt"><div class="hill"></div><img class="av" src="${avatar(c)}" alt=""><div class="tube"><i style="height:${pct}%"></i></div><div class="bulb" style="font-size:${c.temp>=100?21:17}px">${c.temp>=100?100:c.temp.toFixed(1)}°</div>
+  h+=`<div class="hero mt"><div class="hill"></div><img class="av" src="${avatar(c)}" alt=""><div class="tube"><i style="height:${pct}%"></i></div><div class="bulb" style="font-size:${!B&&c.temp>=100?21:17}px">${B?'?':c.temp>=100?100:c.temp.toFixed(1)}°</div>
      <div class="tick" style="top:24px">100°</div><div class="tick" style="top:${30+180*(1-(68.5-36.5)/63.5)-8}px">68.5°</div></div>`;
-  h+=`<div class="card mt row"><div style="flex:1"><div class="sub" style="font-weight:700">${esc(c.name)} · ${c.noRank?'임원단 셀 · 시상 제외':'전체 '+R.now[c.name]+'위'}</div>${c.missNow?`<div class="miss" style="font-size:12px;margin:2px 0">${D.week}주차 셀 리더의 출석 기록이 누락되었어요</div>`:''}<div class="big">${c.temp.toFixed(1)}°C</div>
-     <div class="sub">${D.week}주차 <b style="color:var(--org)">+${c.delta}°C (${c.dk}칸)</b></div><div class="sub">${c.kan>=32?'포스터 32번 꼭대기까지 완성!':`포스터 <b style="color:var(--ink)">${c.kan}번 칸</b>까지 · 다음 칸까지 ${c.toNext}°C`}</div></div>
+  h+=`<div class="card mt row"><div style="flex:1"><div class="sub" style="font-weight:700">${esc(c.name)} · ${c.noRank?'임원단 셀 · 시상 제외':B?'순위는 12/27 시상식에서 공개':'전체 '+R.now[c.name]+'위'}</div>${c.missNow?`<div class="miss" style="font-size:12px;margin:2px 0">${D.week}주차 셀 리더의 출석 기록이 누락되었어요</div>`:''}<div class="big">${B?'??.?':c.temp.toFixed(1)}°C</div>
+     ${B?'<div class="sub">최종 온도는 12/27 시상식에서 공개돼요</div>':`<div class="sub">${D.week}주차 <b style="color:var(--org)">+${c.delta}°C (${c.dk}칸)</b></div><div class="sub">${c.kan>=32?'포스터 32번 꼭대기까지 완성!':`포스터 <b style="color:var(--ink)">${c.kan}번 칸</b>까지 · 다음 칸까지 ${c.toNext}°C`}</div>`}</div>
      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="pill">태신자 작정 ${c.pledge}</span><span class="pill">초청 ${c.invite}</span></div></div>`;
-  h+=`<div class="card mt"><b style="font-size:14px">주차별 온도</b><div class="wbars">`+[1,2,3,4,5].map(w=>{const t=c.weeks[w-1];
+  if(!B)h+=`<div class="card mt"><b style="font-size:14px">주차별 온도</b><div class="wbars">`+[1,2,3,4,5].map(w=>{const t=c.weeks[w-1];
      return t!=null?`<div class="wb"><b>${t>=100?100:t.toFixed(1)}°</b><div class="col"><i class="${w===D.week?'now':''}" style="height:${Math.max(4,(t-36.5)/63.5*72)}px"></i></div><small>${w}주</small></div>`
       :`<div class="wb"><b></b><div class="col"><i class="fut"></i></div><small>${w}주</small></div>`}).join('')+'</div></div>';
   const M=[['기도의 골방','목',IC.candle,c.members.golbang],['금요성치회','금',IC.star,c.members.friday],[M3(D.week),'일',IC.bell,c.members.sunday]];
@@ -1411,7 +1547,7 @@ navB.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===2&&viewCell!==myCell&
 let sT=0;pager.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);navB.forEach((b,k)=>b.classList.toggle('on',k===i))},60)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st&&st.run){st.run=false;cancelAnimationFrame(raf);$('pager').classList.remove('lock');$('nav').classList.remove('lock');renderLobby()}});
 
-async function reload(){try{D=await api('data');normalize();$('chip').textContent=D.week>=5?'고백데이 · 12/20':`${D.week}주차 결과 · ${WEEK_END[D.week-1]}까지`}catch(e){if(!D)$('chip').textContent='연결 안 됨'}}
+async function reload(){try{D=await api('data');normalize();$('chip').textContent=isBlind()?'최종 결과 · 12/27 공개':D.week>=5?'고백데이 · 12/20':`${D.week}주차 결과 · ${WEEK_END[D.week-1]}까지`}catch(e){if(!D)$('chip').textContent='연결 안 됨'}}
 (async()=>{
   await reload();
   if(!D){$('p0').innerHTML='<div class="empty">데이터를 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.</div>';return}
