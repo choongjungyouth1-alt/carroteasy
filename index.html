@@ -461,11 +461,12 @@ const avatar = c => AV[c.hat] || AV.base;
 
 
 /* ===== 순위 가림 · 특별 미션(상장) =====
- * 12/22 0시부터 '공개 주차'가 5가 될 때까지 순위·온도를 가려요. (시상식 뒤 설정 G10을 5로 바꾸면 풀려요) */
+ * 12/22 0시부터 순위·온도를 가려요. (시상식 뒤 설정 G15에 1을 넣으면 풀려요) */
 const BLIND_FROM=Date.UTC(2026,11,21,15,0);      // 12/22(화) 0시
 const AWARD_AT=Date.UTC(2026,11,27,6,0);         // 12/27(주일) 오후 3시 · 공개까지 남은 시간
 const MISSION_END=Date.UTC(2026,11,26,15,0);     // 특별 미션 마감: 12/26(토)까지
-const isBlind=()=>!!D&&D.week<5&&Date.now()>=BLIND_FROM;
+/* 가림 해제: '설정' 시트 G15(순위 공개)에 1을 넣으면 풀려요. 공개 주차(G10)를 5로 바꿔도 가림은 그대로예요 */
+const isBlind=()=>!!D&&!D.reveal&&Date.now()>=BLIND_FROM;
 function nightMode(i){if(i==null){const pg=$('pager');i=pg?Math.round(pg.scrollLeft/(pg.clientWidth||1)):0}const on=isBlind();
   document.body.classList.toggle('night',on);document.documentElement.classList.toggle('night',on);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?'#0E1533':'#C4E1FA'}
 const AW_EX={
