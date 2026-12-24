@@ -293,7 +293,7 @@ h2{font-size:19px;font-weight:850;margin:0}
 
 /* ===== 순위 가림 · 특별 미션 ===== */
 html.night,body.night{background:#0E1533}body.night{--bg:#0E1533}body.night .panel>h2,body.night .panel>.row>h2,body.night .panel>.row>b,body.night .panel>.row>h1,body.night .panel>h1{color:#FFF6E6}body.night .panel>.row>.sub,body.night .panel>.sub,body.night .panel>p,body.night .panel>.row>span{color:#AEB8D6}body.night .pp-ttl,body.night .pp-ttl h2,body.night .pp-ttl b{color:#FFF6E6}body.night .pp-ttl .sub{color:#AEB8D6}body.night .panel>.pp-back{background:#22305F;color:#FFF6E6}body.night #nav{background:#18224A}body.night #nav button{color:#8C97BC}body.night #nav button.on{color:#E6C27A}body.night header{color:#FFF6E6}body.night header small{color:#AEB8D6}body.night #chip{background:#1B2552;color:#E6C27A}
-#p0.bl{background:#0E1533 radial-gradient(70% 38% at 50% 170px,#222D62 0,rgba(14,21,51,0) 100%) no-repeat;color:#FFF6E6}
+#p4.bl,#p0.bl{background:#0E1533 radial-gradient(70% 38% at 50% 170px,#222D62 0,rgba(14,21,51,0) 100%) no-repeat;color:#FFF6E6}
 .bl .sub{color:#AEB8D6}
 .bl-top{text-align:center;padding:14px 0 4px}
 .bl-badge{display:inline-block;border:1.5px solid #E6C27A;color:#E6C27A;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800}
@@ -339,12 +339,14 @@ textarea.aw-in{resize:none;height:66px;font-weight:600;font-size:14px;line-heigh
     <section class="panel" id="p3"></section>
     <section class="panel" id="p1"></section>
     <section class="panel" id="p2"></section>
+    <section class="panel" id="p4" style="display:none"></section>
   </main>
   <nav id="nav">
     <button data-i="0" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="11" width="5" height="10" rx="1.5"/><rect x="9.5" y="5" width="5" height="16" rx="1.5"/><rect x="16" y="14" width="5" height="7" rx="1.5"/></svg>순위</button>
     <button data-i="1"><svg viewBox="0 0 28 24" fill="currentColor"><path d="M8 9.5c3.6 0 4.8 2 4.8 3.8 0 3-2.9 7.2-4.8 7.2s-4.8-4.2-4.8-7.2C3.2 11.5 4.4 9.5 8 9.5z"/><ellipse cx="6.4" cy="6.4" rx="1.3" ry="2.7" transform="rotate(-25 6.4 6.4)"/><ellipse cx="9.6" cy="6.4" rx="1.3" ry="2.7" transform="rotate(25 9.6 6.4)"/><path d="M19 7.5c4.3 0 5.8 2.4 5.8 4.6 0 3.6-3.5 8.9-5.8 8.9s-5.8-5.3-5.8-8.9c0-2.2 1.5-4.6 5.8-4.6z"/><ellipse cx="17" cy="4" rx="1.5" ry="3.1" transform="rotate(-25 17 4)"/><ellipse cx="21" cy="4" rx="1.5" ry="3.1" transform="rotate(25 21 4)"/><ellipse cx="19" cy="3.2" rx="1.6" ry="3.2"/></svg>당근이들</button>
     <button data-i="2"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="10" y="2" width="5" height="14" rx="2.5"/><circle cx="12.5" cy="18" r="4.5"/></svg>우리 셀</button>
     <button data-i="3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c4.5 0 6 2.4 6 4.5 0 3.5-3.6 8.5-6 8.5s-6-5-6-8.5C6 11.4 7.5 9 12 9z"/><ellipse cx="9" cy="5" rx="1.8" ry="3.6" transform="rotate(-25 9 5)"/><ellipse cx="15" cy="5" rx="1.8" ry="3.6" transform="rotate(25 15 5)"/><ellipse cx="12" cy="4" rx="2" ry="3.8"/></svg>당근 뽑기</button>
+    <button data-i="4" id="navMis" style="display:none"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h4l2 5-3 2zM17 2h-4l-2 5 3 2z" opacity=".7"/><circle cx="12" cy="15" r="6.5"/><path d="M12 11.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/></svg>특별 미션</button>
   </nav>
 </div>
 <div class="count" id="count">3</div>
@@ -479,19 +481,43 @@ function renderBlind(){
   const A=D.awards||{total:0,toCell:0,toAll:0},open=Date.now()<MISSION_END;
   const row=(d,w,t,sub,x3)=>`<div class="bl-row"><div class="bldt"><b>${d}</b><small>${w}</small></div><div style="flex:1;min-width:0"><b style="font-size:14px">${t}</b><div class="sub" style="font-size:11.5px">${sub}</div></div>${x3?'<span class="bl-x3">×3</span>':'<span style="font-size:14px">🎄</span>'}</div>`;
   let h=`<div class="bl-top"><span class="bl-badge">2026 FORHIM AWARDS</span><h1 class="bl-h1">최종 순위는<br>시상식에서 공개!</h1><div class="sub" style="font-size:13px">12/27(주일) 예배 후 · 엘림실</div><div class="cd" id="blcd">${cdHTML()}</div></div>`;
-  h+=`<div class="bl-card bl-hot"><div class="row sp"><b style="font-size:14.5px">🔥 이번 주가 온도를 올릴 마지막 기회!</b><span style="font-size:11px;color:#F2A56E;font-weight:800">~12/26(토)</span></div>`+
-     row('12/24','목','기도의 골방','올해 마지막 골방이에요',1)+row('12/25','금','성탄절 예배','함께 성탄을 축하해요',0)+row('12/25','금','금요성치회','올해 마지막 금요성치회예요',1)+'</div>';
-  h+=`<div class="bl-keep"><span>가려져도 계속할 수 있어요</span><button id="blTree">🎄 트리 기록 도전</button><button id="blPray">🙏 기도 당근</button></div>`;
   h+=`<div class="bl-mis"><div class="row sp"><span style="background:#E6C27A;color:#141D42;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:900">${open?'특별 미션 공개!':'특별 미션 마감'}</span><span class="sub" style="font-size:11px">12/21 ~ 12/26</span></div>
     <div class="row" style="gap:10px;margin-top:10px"><div style="width:44px;height:44px;border-radius:14px;background:#22305F;display:flex;align-items:center;justify-content:center;flex:none;font-size:22px">🏅</div><div><div style="font-size:11.5px;font-weight:800;color:#E6C27A">첫 번째 미션</div><b style="font-size:16px;line-height:1.3">올 한 해, 청년1부에게<br>전하고 싶은 마음이 있다면?</b></div></div>
     <div class="sub" style="font-size:12.5px;line-height:1.5;margin-top:7px">셀에게, 청년1부 모두에게 직접 이름 지은 상장을 보내 주세요.</div>
     <div class="row" style="gap:6px;margin-top:11px"><button class="bl-gold" id="awgo" style="flex:1;height:44px" ${open?'':'disabled'}>${open?'상장 만들러 가기':'미션이 마감됐어요'}</button><span class="bl-lock" style="height:44px;display:flex;align-items:center">두 번째 미션 🔒</span></div>
     ${A.total?`<div class="sub" style="font-size:12px;margin-top:9px;text-align:center">지금까지 봉인된 상장 <b style="color:#E6C27A;font-size:15px">${A.total}</b>장 · 셀에게 ${A.toCell} · 청년1부에게 ${A.toAll}</div>`:''}</div>`;
+  h+=`<div class="bl-card bl-hot"><div class="row sp"><b style="font-size:14.5px">🔥 이번 주가 온도를 올릴 마지막 기회!</b><span style="font-size:11px;color:#F2A56E;font-weight:800">~12/26(토)</span></div>`+
+     row('12/24','목','기도의 골방','올해 마지막 골방이에요',1)+row('12/25','금','성탄절 예배','함께 성탄을 축하해요',0)+row('12/25','금','금요성치회','올해 마지막 금요성치회예요',1)+'</div>';
+  h+=`<div class="bl-keep"><span>가려져도 계속할 수 있어요</span><button id="blTree">🎄 트리 기록 도전</button><button id="blPray">🙏 기도 당근</button></div>`;
   if(DEMO) h+='<p class="demo">예시 데이터로 보이는 화면이에요</p>';
   el.innerHTML=h;
   $('blTree').onclick=()=>go(3);$('blPray').onclick=()=>go(1);
   const g=$('awgo');if(g&&open)g.onclick=()=>openAward();
+  renderMission();
 }
+function renderMission(){
+  const on=isBlind(),el=$('p4'),nb=$('navMis');
+  el.style.display=on?'':'none';nb.style.display=on?'':'none';
+  if(!on)return;
+  el.classList.add('bl');
+  const A=D.awards||{total:0,toCell:0,toAll:0,byCell:{}},open=Date.now()<MISSION_END,by=A.byCell||{};
+  const n=A.total||0,env=Math.min(n,60);
+  const ms=Math.max(0,MISSION_END-Date.now()),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);
+  let h=`<div class="bl-top" style="padding-top:18px"><span class="bl-badge">특별 미션 · 첫 번째</span>
+    <h1 class="bl-h1" style="font-size:21px">올 한 해, 청년1부에게<br>전하고 싶은 마음이 있다면?</h1>
+    <div class="sub" style="font-size:13px">${open?`마감까지 ${dd?dd+'일 ':''}${hh}시간 · 12/26(토) 밤 12시`:'미션이 마감됐어요 · 시상식에서 만나요'}</div></div>`;
+  h+=`<div class="bl-mis" style="text-align:center"><div class="sub" style="font-size:13px">지금까지 봉인된 상장</div>
+    <div style="font-size:54px;font-weight:900;color:#E6C27A;line-height:1.1;margin:4px 0">${n}<span style="font-size:22px;margin-left:3px">장</span></div>
+    <div class="row" style="justify-content:center;gap:6px;font-size:12.5px;font-weight:800"><span style="background:#22305F;border-radius:99px;padding:5px 11px">셀에게 ${A.toCell||0}</span><span style="background:#22305F;border-radius:99px;padding:5px 11px">청년1부에게 ${A.toAll||0}</span></div>
+    ${env?`<div class="aw-env">${'<i></i>'.repeat(env)}</div>`:'<div class="sub" style="font-size:12.5px;margin-top:12px">아직 봉인된 상장이 없어요. 첫 상장의 주인공이 되어 주세요!</div>'}
+    ${n>60?`<div class="sub" style="font-size:11.5px;margin-top:6px">+${n-60}장 더</div>`:''}</div>`;
+  if(myCell)h+=`<div class="bl-card row" style="gap:10px"><span style="font-size:20px">📮</span><div style="flex:1"><b style="font-size:14px">우리 셀(${esc(myCell)})이 보낸 상장</b><div class="sub" style="font-size:11.5px">받는 곳과 내용은 시상식 전까지 비밀이에요</div></div><b style="font-size:20px;color:#E6C27A">${by[myCell]||0}장</b></div>`;
+  h+=`<button class="bl-gold" id="awgo2" style="width:100%;height:50px;margin-top:12px" ${open?'':'disabled'}>${open?'상장 만들러 가기':'미션이 마감됐어요'}</button>
+    <div class="sub" style="font-size:11.5px;text-align:center;margin-top:10px;line-height:1.5">보낸 상장은 봉투에 담겨 12/27 시상식에서 전해져요.</div>`;
+  el.innerHTML=h;
+  const g=$('awgo2');if(g&&open)g.onclick=()=>openAward();
+}
+
 let awS=null;
 function awBox(){let b=$('awd');if(!b){b=document.createElement('div');b.className='awd';b.id='awd';document.body.appendChild(b)}return b}
 function openAward(){awS={to:'cell',cell:'',title:'',msg:'',reveal:true,ex:awPick('cell'),view:me?'form':'who'};awBox().classList.add('on');renderAward()}
