@@ -528,7 +528,7 @@ function renderMission(){
     <div style="display:flex;justify-content:center;gap:4px;margin:12px 0 2px">${['santa','antler','scarf','rudolph'].map(k=>`<img src="${AV[k]||AV.base}" alt="" style="height:66px;width:auto">`).join('')}</div>
     <button class="bl-gold" id="chgo" style="width:100%;height:46px;margin-top:8px" ${open2?'':'disabled'}>${open2?'응원 보내러 가기 🥕':'응원이 마감됐어요'}</button>
     <div style="display:flex;justify-content:space-around;margin-top:12px;font-size:11.5px;text-align:center" class="sub">
-      <div><b style="display:block;font-size:18px;color:#FFF6E6">${(C.total||0).toLocaleString()}</b>지금까지 콕</div><div><b style="display:block;font-size:18px;color:#FFF6E6">${C.people||0}명</b>참여한 사람</div><div><b style="display:block;font-size:18px;color:#FFF6E6">10번</b>하루에 1인당</div></div></div>`;
+      <div><b style="display:block;font-size:18px;color:#FFF6E6">${(C.total||0).toLocaleString()}</b>지금까지 콕</div><div><b style="display:block;font-size:18px;color:#FFF6E6">${C.people||0}명</b>참여한 사람</div><div><b style="display:block;font-size:18px;color:#FFF6E6">무제한</b>마감 전까지</div></div></div>`;
   h+=`<div class="aw-note" style="margin-top:12px"><span>💡</span><span><b>점수:</b> 응원을 보낸 사람 수만큼 그 사람의 셀에 열정 온도가 올라가요. 응원을 가장 많이 받은 셀은 시상식에서 <b style="color:#E6C27A">'응원왕 셀'</b>로 불려요!</span></div>`;
   el.innerHTML=h;
   $('mis1').onclick=()=>{if(open1)openAward()};
@@ -540,10 +540,10 @@ const CHEER_END=Date.UTC(2026,11,27,6,0);   // 12/27 오후 3시
 const CH_EMO=['🥕','🔥','👏','💖','🎉'];
 let chS=null;
 function chBox(){let b=$('chd');if(!b){b=document.createElement('div');b.className='awd';b.id='chd';document.body.appendChild(b)}return b}
-function openCheer(){chS={emo:'🔥',left:null,view:me?'grid':'who',last:null,q:[]};chBox().classList.add('on');renderCheer();
-  if(me)api('me',{name:me.name,cell:me.cell}).then(r=>{if(r&&r.ok&&chS){chS.left=Math.max(0,(r.cheerMax||10)-(r.cheerToday||0));renderCheer()}}).catch(()=>{})}
+function openCheer(){chS={emo:'🔥',left:0,view:me?'grid':'who',last:null,q:[]};chBox().classList.add('on');renderCheer();
+  if(me)api('me',{name:me.name,cell:me.cell}).then(r=>{if(r&&r.ok&&chS){chS.left=r.cheerToday||0;renderCheer()}}).catch(()=>{})}
 function closeCheer(){chBox().classList.remove('on');renderMission()}
-function chTop(){return `<div class="aw-top"><button id="chx" aria-label="닫기">‹</button><b style="font-size:15px">응원 콕! 보내기</b><span style="border:0;background:#22305F;color:#FFF6E6">오늘 남은 콕 <b style="color:#E6C27A">${chS.left==null?'…':chS.left}</b>/10</span></div>`}
+function chTop(){return `<div class="aw-top"><button id="chx" aria-label="닫기">‹</button><b style="font-size:15px">응원 콕! 보내기</b><span style="border:0;background:#22305F;color:#FFF6E6">오늘 보낸 콕 <b style="color:#E6C27A">${chS.left||0}</b></span></div>`}
 function renderCheer(){
   const b=chBox();
   if(chS.view==='who'){
@@ -554,7 +554,7 @@ function renderCheer(){
       let L=[];try{L=await api('search',{q})}catch(_){}const hs=$('chhits');if(!hs)return;
       hs.innerHTML=L.length?L.map((r,i)=>`<button data-i="${i}">${esc(r[0])}<small>${esc(r[1])}</small></button>`).join(''):'<div class="sub" style="padding:10px 4px;font-size:13px">명단에서 찾지 못했어요. 임원단에게 알려 주세요.</div>';
       hs.querySelectorAll('button').forEach(x=>x.onclick=()=>{const r=L[+x.dataset.i];me={name:r[0],cell:r[1]};store.set('dg_me',me);if(!myCell){myCell=me.cell;store.set('dg_cell',myCell)}chS.view='grid';renderCheer();
-        api('me',{name:me.name,cell:me.cell}).then(r=>{if(r&&r.ok&&chS){chS.left=Math.max(0,(r.cheerMax||10)-(r.cheerToday||0));renderCheer()}}).catch(()=>{})})},250)};
+        api('me',{name:me.name,cell:me.cell}).then(r=>{if(r&&r.ok&&chS){chS.left=r.cheerToday||0;renderCheer()}}).catch(()=>{})})},250)};
     setTimeout(()=>$('chq')&&$('chq').focus(),50);return;
   }
   const C=D.cheers||{total:0,byCell:{}},by=C.byCell||{};
@@ -567,9 +567,9 @@ function renderCheer(){
       <h1 style="margin-top:10px">${esc(n)}에 ${chS.emo} 콕!</h1>
       <div class="sub" style="font-size:13.5px;line-height:1.6;margin-top:4px">${esc(n)}이 받은 응원 <b style="color:#E6C27A;font-size:17px">${by[n]||0}</b>개<br>내 응원 덕분에 ${esc(me.cell)} 열정도 함께 올라가요</div></div>
       ${top.length?`<div class="bl-card"><b style="font-size:14px">지금 응원이 쏟아지는 셀</b>${top.map((k,i)=>`<div class="row" style="gap:10px;margin-top:8px"><b style="width:16px;color:#E6C27A">${i+1}</b><span style="flex:1;font-size:13.5px;font-weight:800">${esc(k)}</span><div style="flex:2;height:8px;border-radius:99px;background:#22305F;overflow:hidden"><i style="display:block;height:100%;width:${by[k]/mx*100}%;background:#E6C27A"></i></div><span class="sub" style="font-size:12px;width:34px;text-align:right">${by[k]}</span></div>`).join('')}</div>`:''}
-      <div class="row" style="gap:7px"><button class="bl-gold" id="chmore" style="flex:1;height:48px" ${chS.left===0?'disabled':''}>${chS.left===0?'오늘 콕을 다 썼어요':'한 번 더 콕!'}</button><button class="bl-lock" id="chback" style="flex:1;height:48px;font-size:14px;color:#C7CEE6">다른 셀 고르기</button></div></div>`;
+      <div class="row" style="gap:7px"><button class="bl-gold" id="chmore" style="flex:1;height:48px" >한 번 더 콕!</button><button class="bl-lock" id="chback" style="flex:1;height:48px;font-size:14px;color:#C7CEE6">다른 셀 고르기</button></div></div>`;
     $('chx').onclick=closeCheer;$('chback').onclick=()=>{chS.view='grid';renderCheer()};
-    const m=$('chmore');if(chS.left!==0)m.onclick=()=>sendCheer(n);
+    $('chmore').onclick=()=>sendCheer(n);
     return;
   }
   b.innerHTML=`<div class="in">${chTop()}
@@ -584,16 +584,15 @@ function renderCheer(){
 let chBusy=false;
 async function sendCheer(n){
   if(chBusy)return;
-  if(chS.left===0)return toast('오늘 보낼 수 있는 콕을 다 썼어요. 내일 또 만나요!');
   if(Date.now()>=CHEER_END)return toast('응원 콕이 마감됐어요');
   chBusy=true;
   const C=D.cheers=D.cheers||{total:0,byCell:{},people:0};C.byCell=C.byCell||{};C.byCell[n]=(C.byCell[n]||0)+1;C.total=(C.total||0)+1;
-  if(chS.left!=null)chS.left--;chS.last=n;chS.view='done';renderCheer();
+  chS.left=(chS.left||0)+1;chS.last=n;chS.view='done';renderCheer();
   let r;try{r=await post({action:'cheer',name:me.name,cell:me.cell,to:n,emo:chS.emo})}catch(e){r={ok:false}}
   chBusy=false;
-  if(r&&r.ok){if(r.stats)D.cheers=r.stats;chS.left=r.left;if(chS.view==='done')renderCheer();return}
+  if(r&&r.ok){if(r.stats)D.cheers=r.stats;if(chS.view==='done')renderCheer();return}
   C.byCell[n]--;C.total--;
-  if(r&&r.reason==='limit'){chS.left=0}else if(chS.left!=null)chS.left++;
+  chS.left=Math.max(0,(chS.left||0)-1);
   chS.view='grid';renderCheer();
   toast(({closed:'응원 콕이 마감됐어요',limit:'오늘 보낼 수 있는 콕을 다 썼어요',not_in_roster:'명단에서 이름을 다시 골라 주세요'})[r&&r.reason]||'보내지 못했어요. 다시 시도해 주세요');
 }
