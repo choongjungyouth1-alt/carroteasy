@@ -1811,7 +1811,7 @@ async function reload(){try{D=await api('data');normalize();$('chip').textConten
   await reload();
   if(!D){$('p0').innerHTML='<div class="empty">데이터를 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.</div>';return}
   await Promise.all([refreshMy(),loadMyP()]);
-  renderRank();renderPeople();renderCell();renderLobby();if(finOn()){finTick.done=true;openFin('stage')}
+  renderRank();renderPeople();renderCell();renderLobby();if(finOn()||(location.hash==='#fin'&&D.finale&&!D.finale.error)){finTick.done=true;openFin('stage')}
   if(isHot()){const nb=document.querySelector('nav button[data-i="3"]');if(nb&&nb.lastChild&&nb.lastChild.nodeType===3)nb.lastChild.textContent=isTree()?'트리 쌓기':isStar()?'별 따라가기':'핫팩 배달'}
   setTimeout(()=>{if(finTick.done)return;const ppOpen=()=>$('ppwrap')&&$('ppwrap').classList.contains('on');const seq=[superPop,awardsPop];const next=()=>{const f=seq.shift();if(!f)return;if(f())setTimeout(()=>{const iv=setInterval(()=>{if(!ppOpen()){clearInterval(iv);next()}},800)},400);else next()};next()},600);
   if(location.hash==='#admin')openAdmin();
